@@ -3,7 +3,7 @@
 Adminia est édité par Neoproject (Ilyes Erramdani). Ce dépôt héberge l'application, ses mises à jour et la version en ligne installable.
 
 - Version en ligne (téléphone, tablette, ordinateur ; s'installe sur l'écran d'accueil et marche hors ligne) : https://ilyeserramdani-dev.github.io/claude-rc/
-- Téléchargement du fichier pour ordinateur : https://github.com/ilyeserramdani-dev/claude-rc/releases/latest/download/Adminia.html
+- Fichier pour ordinateur : https://ilyeserramdani-dev.github.io/claude-rc/Adminia.html (bouton « télécharger le fichier » dans Réglages de la version en ligne)
 
 ## Comment les mises à jour arrivent chez les clients
 
@@ -15,8 +15,7 @@ Adminia est édité par Neoproject (Ilyes Erramdani). Ce dépôt héberge l'appl
 
 1. Modifier `source/Adminia.src.html`. Garder les emplacements `__PUBKEY__`, `__BUILD__` et `__VERSION__`. Ne jamais changer le format des données (clé `adminia_v1` du navigateur) sans prévoir la conversion des anciennes données.
 2. Construire et signer : `node outils/publier.mjs 1.2.0 "Ce qui change" /chemin/vers/Adminia-cle-secrete-editeur.txt`
-3. Tester `dist/Adminia.html`, puis : `git add -A && git commit -m "Adminia 1.2.0" && git push`
-4. Mettre à jour le fichier téléchargeable : `gh release create v1.2.0 dist/Adminia.html --title "Adminia 1.2.0" --notes "Ce qui change"`
+3. Tester `dist/Adminia.html`, puis : `git add -A && git commit -m "Adminia 1.2.0" && git push`. Le site, le fichier à télécharger et le canal de mise à jour sont alors à jour.
 
 **La clé secrète de l'éditeur ne doit jamais être ajoutée à ce dépôt public.** Seule `cle-publique.txt` y figure.
 
@@ -24,7 +23,7 @@ Adminia est édité par Neoproject (Ilyes Erramdani). Ce dépôt héberge l'appl
 
 | Chemin | Rôle |
 |---|---|
-| `index.html` | application (version en ligne, identique au fichier téléchargeable) |
+| `index.html`, `Adminia.html` | application : version en ligne et fichier à télécharger (identiques) |
 | `manifest.webmanifest`, `sw.js`, `icones/` | installation sur l'écran d'accueil et fonctionnement hors ligne |
 | `maj/latest.json`, `maj/versions/` | canal de mise à jour signé du fichier téléchargé |
 | `source/` | sources (application et service worker) |

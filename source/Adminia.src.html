@@ -118,7 +118,7 @@ const PAY_URL='https://www.paypal.me/Ie59860/4.99EUR';  /* lien de paiement de l
 const ESSAI_JOURS=14;
 const VERSION='__VERSION__',BUILD=__BUILD__;
 const SITE='https://ilyeserramdani-dev.github.io/claude-rc/';  /* version en ligne, à installer sur téléphone et tablette */
-const DL_URL='https://github.com/ilyeserramdani-dev/claude-rc/releases/latest/download/Adminia.html';  /* téléchargement du fichier */
+const DL_URL=SITE+'Adminia.html';  /* téléchargement du fichier */
 const MAJ_URLS=[SITE+'maj/latest.json','https://raw.githubusercontent.com/ilyeserramdani-dev/claude-rc/main/maj/latest.json'];
 
 const KEY='adminia_v1',EMBED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -251,7 +251,7 @@ const appVue=()=>{const vu=(()=>{try{return localStorage.getItem(KEY+'_majvu')}c
  <p class="note">Les nouvelles versions arrivent toutes seules quand l'appareil est connecté à Internet : pas besoin de retélécharger Adminia. Vos données ne sont jamais touchées.${vu?' Dernière vérification : '+frDate(vu.slice(0,10))+'.':''}</p>
  <div class="row"><button class="btn" data-act="majCheck">Rechercher une mise à jour</button>${MAJ.etat==='prete'?'<button class="btn pri" data-act="majGo">Redémarrer pour installer</button>':''}${INST?'<button class="btn pri" data-act="install">Installer sur cet appareil</button>':''}</div>
  ${IOS&&!STANDALONE&&!LOCAL?'<p class="note">Sur iPhone ou iPad : touchez le bouton Partager de Safari, puis « Sur l\'écran d\'accueil ».</p>':''}
- ${LOCAL?`<p class="note">Sur téléphone ou tablette, ouvrez la version en ligne et installez-la sur l'écran d'accueil : <a href="${SITE}" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>. Pour passer vos données d'un appareil à l'autre, utilisez Sauvegarde puis Restaurer.</p>`:`<p class="note">Sur ordinateur, vous pouvez aussi <a href="${DL_URL}">télécharger le fichier Adminia</a>.</p>`}</fieldset>`};
+ ${LOCAL?`<p class="note">Sur téléphone ou tablette, ouvrez la version en ligne et installez-la sur l'écran d'accueil : <a href="${SITE}" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>. Pour passer vos données d'un appareil à l'autre, utilisez Sauvegarde puis Restaurer.</p>`:`<p class="note">Sur ordinateur, vous pouvez aussi <a href="${DL_URL}" download="Adminia.html">télécharger le fichier Adminia</a>.</p>`}</fieldset>`};
 const VIEWS={};
 function render(){$('#side').innerHTML=NAV.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([k,l])=>`<button class="nb" style="--ic:${GC[k]}" data-tab="${k}" aria-current="${k===tab}">${svg(k)}<span>${l}</span></button>`).join('')).join('');
  $('#bot').innerHTML=ALL.filter(a=>BOT.includes(a[0])).map(([k,l,s])=>`<button class="nb" style="--ic:${GC[k]}" data-tab="${k}" aria-current="${k===tab}">${svg(k)}<span>${s}</span></button>`).join('')+`<button class="nb" data-act="more" aria-current="${!BOT.includes(tab)}">${svg('more')}<span>Plus</span></button>`;
