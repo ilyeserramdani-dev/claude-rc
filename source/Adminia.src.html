@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b66e4">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Adminia"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b66e4'/%3E%3Cpath d='M20 48L32 16l12 32M25 37h14' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('adminia_v1_theme')==='nuit'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name=theme-color]').content='#121c2f'}}catch(e){}
+try{if(location.protocol==='https:'&&window.self===window.top)[['manifest','manifest.webmanifest'],['apple-touch-icon','icones/icone-180.png']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];document.head.appendChild(l)})}catch(e){}</script>
+<title>Adminia — gestion administrative</title>
+<meta name="claude:search" content="Logiciel de gestion administrative pour petites entreprises : factures et devis conformes, relances d'impayés, fichier clients, catalogue, justificatifs lus par IA, trésorerie prévisionnelle, tâches et échéances, rapports et calculs de gestion. Données gardées sur l'appareil, clé d'accès unique après 14 jours d'essai. Interface claire et colorée avec mode nuit, barre latérale sur ordinateur et onglets en bas sur téléphone et tablette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: logiciel de gestion précis et calme
+   IDEA: un classeur de bureau à onglets
+   PICTURE: l'outil lui-même (chiffres clés, listes, formulaires)
+   COLOUR and TYPE: fond blanc bleuté lumineux, bleu vif (actions), orange vif (repère), couleurs de catégories vives et distinctes ; Space Grotesk + Inter
+   LAYOUT: barre latérale cobalt sur ordinateur, onglets en bas sur téléphone */
+/* thème clair et vif, identique quel que soit le réglage clair ou sombre de l'appareil */
+:root{--bg:#f6f9ff;--card:#fff;--ink:#14213d;--mute:#52607a;--zone:#eaf2ff;--line:#d6e2f5;--blue:#0b66e4;--blue-ink:#fff;--link:#0b66e4;--accent:#ff8a00;--red:#c4470a;--ok:#00865f;--warn:#9a5c00;--side:#fff;--top:#0b66e4;--c1:#0b66e4;--c2:#ff9f1c;--c3:#f0533a;--c4:#12b0e8;--c5:#14b87a;--k1:#0b66e4;--k2:#b86e00;--k3:#c4470a;--k4:#0a7fb8;--k5:#00865f;--top-ink:#fff;color-scheme:light}
+:root[data-theme=light]{--bg:#f6f9ff;--card:#fff;--ink:#14213d;--mute:#52607a;--zone:#eaf2ff;--line:#d6e2f5;--blue:#0b66e4;--blue-ink:#fff;--link:#0b66e4;--accent:#ff8a00;--red:#c4470a;--ok:#00865f;--warn:#9a5c00;--side:#fff;--top:#0b66e4;--c1:#0b66e4;--c2:#ff9f1c;--c3:#f0533a;--c4:#12b0e8;--c5:#14b87a;--k1:#0b66e4;--k2:#b86e00;--k3:#c4470a;--k4:#0a7fb8;--k5:#00865f;--top-ink:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1626;--card:#172238;--ink:#e9eef8;--mute:#a9b6cc;--zone:#1e2c47;--line:#2d3d5c;--blue:#4c9bff;--blue-ink:#06142b;--link:#7cb6ff;--accent:#ffa53a;--red:#ff8266;--ok:#3fd99a;--warn:#ffc261;--side:#121c2f;--top:#121c2f;--top-ink:#e9eef8;--c1:#4c9bff;--c2:#ffb042;--c3:#ff7a5c;--c4:#4fd0f2;--c5:#3fd99a;--k1:#7cb6ff;--k2:#ffbe5c;--k3:#ff8f75;--k4:#6fdaf5;--k5:#5ee3ad;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:var(--ink);padding:22px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line)}
+.brand h1{font-size:28px;padding:0 10px;color:var(--blue)}.brand p{margin:4px 10px 16px;font-size:13px;color:var(--mute)}
+.grp{font-size:13px;color:var(--mute);margin:14px 12px 4px;font-weight:600}
+.nb{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;min-height:44px;border-radius:10px;cursor:pointer;text-align:left}.nb:hover{background:var(--zone)}
+.nb svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ic,var(--c1));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nb[aria-current=true]{background:var(--blue);color:var(--blue-ink);box-shadow:0 4px 14px rgba(11,102,228,.28)}.nb[aria-current=true] svg{stroke:var(--blue-ink)}
+#bot{display:none}.mtop{display:none}
+.thm{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;margin:0 10px 10px}.thm:hover{border-color:var(--blue)}
+.thm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.thm .tj{display:none}:root[data-theme=dark] .thm .tj{display:inline-flex}:root[data-theme=dark] .thm .tn{display:none}.thm span{display:inline-flex;align-items:center;gap:8px}
+.mtop .thm{margin:0 0 0 auto;background:transparent;color:var(--top-ink);border-color:color-mix(in srgb,var(--top-ink) 50%,transparent);padding:6px 10px;min-width:44px;justify-content:center}.mtop .thm b{font-weight:500}
+.majb{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--card);color:var(--ink);border:2px solid var(--blue);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.2);width:max-content;max-width:94vw}
+@media (max-width:899px){.majb{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (max-width:420px){.mtop span.st{display:none}.mtop .thm b{display:none}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:899px){
+ .app{display:block}aside{display:none}
+ .mtop{display:flex;align-items:center;gap:10px;background:var(--top);color:var(--top-ink);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}.mtop h1{font-size:22px}.mtop span{font-size:13px;opacity:.85}
+ #bot{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--side);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 -4px 16px rgba(20,33,61,.08)}
+ #bot .nb{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 2px;font-size:13px;text-align:center;justify-content:center}
+ main{padding-bottom:100px!important}
+}
+</style>
+<div class="mtop"><h1>Adminia</h1><span class="st">Gestion administrative</span><button class="thm" data-act="theme" aria-label="Changer entre mode jour et mode nuit"><span class="tn"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><b>Mode nuit</b></span><span class="tj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><b>Mode jour</b></span></button></div>
+<div class="app">
+<aside><div class="brand"><h1>Adminia</h1><p>Gestion administrative<br>Données gardées sur cet appareil</p><button class="thm" data-act="theme" aria-label="Changer entre mode jour et mode nuit"><span class="tn"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><b>Mode nuit</b></span><span class="tj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><b>Mode jour</b></span></button></div><nav id="side" aria-label="Sections"></nav></aside>
+
+<style>
+main{padding:clamp(18px,3vw,40px) clamp(14px,3vw,40px);max-width:1180px;width:100%;overflow-x:clip}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.banner{border:1px solid var(--line);background:var(--zone);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.red{border-color:var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;padding:10px 16px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}.btn.pri:hover{filter:brightness(1.08)}.btn:hover{border-color:var(--blue)}.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(20,33,61,.05)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0 8px}
+.kpi .l{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px}.kpi .l::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--k,var(--c1));flex:none}.kpi .v{color:var(--kv,var(--k1))}.kpi:nth-child(5n+2){--k:var(--c2);--kv:var(--k2)}.kpi:nth-child(5n+3){--k:var(--c3);--kv:var(--k3)}.kpi:nth-child(5n+4){--k:var(--c4);--kv:var(--k4)}.kpi:nth-child(5n+5){--k:var(--c5);--kv:var(--k5)}.kpi{background:linear-gradient(180deg,color-mix(in srgb,var(--k,var(--c1)) 9%,var(--card)),var(--card) 70%)}.kpi .v{font:600 clamp(22px,3vw,30px)/1.15 "Space Grotesk",Inter,sans-serif;margin-top:6px;white-space:nowrap}
+.kpi.alert{border-color:var(--red)}.kpi.alert .v{color:var(--red)}
+.note{font-size:14px;color:var(--mute)}.empty{text-align:center;padding:32px 16px;color:var(--mute)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;border:1px solid var(--line);white-space:nowrap}
+.tag.red{color:var(--red);border-color:currentColor}.tag.ok{color:var(--ok);border-color:currentColor}.tag.warn{color:var(--warn);border-color:currentColor}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.item .t{font-weight:600}.item .m{color:var(--mute);font-size:14px}.item .amt{font:600 18px "Space Grotesk",Inter,sans-serif;text-align:right;white-space:nowrap}
+.item .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 0}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+label.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 16px;margin:0;background:var(--card)}legend{font-weight:600;padding:0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0}
+.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.flex label{flex:1 1 130px;margin:0}.flex .w{flex:3 1 240px}
+.ln{padding:12px 0;border-bottom:1px solid var(--line)}.ln .lt{flex:1 1 110px;text-align:right;padding-bottom:10px}.ln .lt b{display:block;white-space:nowrap}
+.tot{font:600 20px "Space Grotesk",Inter,sans-serif}
+.res{font:600 22px "Space Grotesk",Inter,sans-serif;margin-top:12px}.res small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.layer{position:fixed;inset:0;background:rgba(5,10,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20}
+.layer>.card{width:min(940px,100%)}
+@media (max-width:600px){.layer{padding:0}.layer>.card{border-radius:0;min-height:100%}}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:40;max-width:92vw}
+.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink);margin-top:14px}.drop.on{border-color:var(--link);background:var(--zone)}
+.bars{display:grid;gap:6px;margin-top:12px}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .bt{background:var(--zone);border-radius:6px;height:16px;overflow:hidden}.bar .bf{height:100%;background:var(--c1);border-radius:6px}.bar .bf.neg{background:var(--c2)}
+.bar .bv{white-space:nowrap;text-align:right;min-width:92px}
+.morebox{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:10px;margin-top:14px}
+.morebox .nb{background:var(--zone);flex-direction:column;justify-content:center;text-align:center;min-height:76px}
+.paper{background:#fff;color:#111;border-radius:6px;padding:16px;overflow-x:auto;font:14px/1.45 Arial,sans-serif}
+table.t{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}table.t th,table.t td{padding:8px;border-bottom:1px solid var(--line);text-align:left}table.t .n{text-align:right;white-space:nowrap}
+</style>
+<main id="view"></main>
+</div>
+<nav id="bot" aria-label="Sections"></nav>
+<div id="layer"></div><div id="dlg"></div>
+
+<script type="text/adminia" id="app-js">
+{
+/* ===== configuration ===== */
+const PUBKEY='__PUBKEY__';
+const PRIX='4,99 €, paiement unique';
+const PAY_URL='https://www.paypal.me/Ie59860/4.99EUR';  /* lien de paiement de la clé */
+const ESSAI_JOURS=14;
+const VERSION='__VERSION__',BUILD=__BUILD__;
+const SITE='https://ilyeserramdani-dev.github.io/claude-rc/';  /* version en ligne, à installer sur téléphone et tablette */
+const DL_URL='https://github.com/ilyeserramdani-dev/claude-rc/releases/latest/download/Adminia.html';  /* téléchargement du fichier */
+const MAJ_URLS=[SITE+'maj/latest.json','https://raw.githubusercontent.com/ilyeserramdani-dev/claude-rc/main/maj/latest.json'];
+
+const KEY='adminia_v1',EMBED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const blankSettings=()=>({nom:'',adresse:'',siret:'',tvaIntra:'',email:'',tel:'',franchise:true,debits:false,iban:'',penalites:"3 fois le taux d'intérêt légal",delai:30,apiKey:'',model:'claude-haiku-5-5'});
+const blank=()=>({settings:blankSettings(),docs:[],pieces:[],seq:{},clients:[],catalogue:[],charges:[],taches:[],treso:0,calc:{},lic:{}});
+let mem=null,tab='dash',EDIT=null,filt='tous',qCli='',LIC={ok:true,mode:'essai',until:'',days:ESSAI_JOURS};
+function load(){try{const s=localStorage.getItem(KEY);if(s){const o=Object.assign(blank(),JSON.parse(s));o.settings=Object.assign(blankSettings(),o.settings);return o}}catch(e){}return mem||blank()}
+let S=load();
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{tab=localStorage.getItem(KEY+'_tab')||'dash'}catch(e){}
+
+/* ===== utilitaires ===== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=v=>esc(v).replace(/\n/g,'<br>');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const p=String(s||'').split('-').map(Number);return p[0]?new Date(p[0],p[1]-1,p[2]||1):null};
+const addDays=(s,n)=>{const d=pd(s)||new Date();d.setDate(d.getDate()+Number(n||0));return ymd(d)};
+const addMonths=(s,n)=>{const d=pd(s)||new Date();return ymd(new Date(d.getFullYear(),d.getMonth()+Number(n||0),d.getDate()))};
+const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const frDate=s=>{const d=pd(s);return d?d.toLocaleDateString('fr-FR'):''};
+const r2=n=>Math.round(((Number(n)||0)+Number.EPSILON)*100)/100;
+const EUR=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+const eur=n=>EUR.format(r2(n));
+const pct=n=>(Math.round((Number(n)||0)*10)/10).toLocaleString('fr-FR')+' %';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const late=d=>dd(d.echeance,today());
+const TYPES={F:'Facture',D:'Devis',A:'Avoir'};
+const STAT={brouillon:['Brouillon',''],a_payer:['À payer','warn'],payee:['Payée','ok'],annulee:['Annulée par avoir',''],envoye:['Envoyé',''],accepte:['Accepté','ok'],refuse:['Refusé',''],emis:['Émis','']};
+const PAL=['','Rappel courtois','Relance ferme','Mise en demeure'];
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
+function ask(msg){return new Promise(res=>{const L=$('#dlg');L.innerHTML='<div class="layer"><div class="card" style="max-width:460px;margin-top:20vh"><p id="askm"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="askn">Annuler</button><button class="btn pri" id="asky">Confirmer</button></div></div></div>';$('#askm').textContent=msg;$('#askn').onclick=()=>{L.innerHTML='';res(false)};$('#asky').onclick=()=>{L.innerHTML='';res(true)};$('#asky').focus()})}
+function download(name,content,type){if(EMBED){toast('Téléchargement indisponible dans cet aperçu : ouvrez le fichier Adminia.html sur ordinateur.');return}try{const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){toast('Téléchargement impossible dans ce navigateur.')}}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copié')}catch(e){toast('Copie refusée : sélectionnez le texte à la main.')}}
+function sheet(html){$('#layer').innerHTML='<div class="layer"><div class="card">'+html+'</div></div>';const f=$('#layer input,#layer textarea,#layer select');if(f)f.focus()}
+function closeSheet(){EDIT=null;$('#layer').innerHTML=''}
+const vals=root=>{const o={};root.querySelectorAll('[data-x]').forEach(el=>{o[el.dataset.x]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value});return o};
+
+/* ===== licence : essai puis clé d'accès signée ===== */
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function verifyKey(key){try{const m=String(key).trim().match(/^ADM1\.([\w-]+)\.([\w-]+)$/);if(!m||!crypto.subtle)return null;
+ const pk=await crypto.subtle.importKey('spki',b64u(PUBKEY.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pk,b64u(m[2]),new TextEncoder().encode(m[1]));if(!ok)return null;
+ return JSON.parse(new TextDecoder().decode(b64u(m[1])))}catch(e){return null}}
+const b64e=u8=>btoa(String.fromCharCode(...u8)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const newDev=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();return'ADM-'+h.slice(0,4)+'-'+h.slice(4,8)+'-'+h.slice(8,12)};
+async function signKey(prv,payload){const p=b64e(new TextEncoder().encode(JSON.stringify(payload)));const k=await crypto.subtle.importKey('pkcs8',b64u(String(prv).trim().replace(/\s/g,'').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ const s=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,new TextEncoder().encode(p)));return'ADM1.'+p+'.'+b64e(s)}
+const SK=KEY+'_editeur',getSK=()=>{try{return localStorage.getItem(SK)||''}catch(e){return''}};
+async function checkLic(){S.lic=S.lic||{};let ch=false;if(!S.lic.start){S.lic.start=today();ch=true}if(!S.lic.device){S.lic.device=newDev();ch=true}if(ch)save();
+ const t=today(),v0=S.lic.key?await verifyKey(S.lic.key):null,v=v0&&(!v0.d||v0.d===S.lic.device)?v0:null;
+ if(v&&(!v.x||v.x>=t))LIC={ok:true,mode:'actif',until:v.x||'',days:v.x?dd(t,v.x):99999,who:v.n};
+ else{const end=addDays(S.lic.start,ESSAI_JOURS);LIC=end>=t?{ok:true,mode:'essai',until:end,days:dd(t,end)}:{ok:false,mode:'expire',until:v?v.x:end,days:0}}}
+const payLink=()=>PAY_URL?`<a class="btn sm pri" href="${esc(PAY_URL)}" target="_blank" rel="noopener">Acheter ma clé — 4,99 €</a>`:'';
+function licBanner(){return stockBanner()+licBanner0()}
+function licBanner0(){if(LIC.mode==='essai')return`<div class="banner"><span>Essai gratuit : encore ${LIC.days} jour${LIC.days>1?'s':''}. Ensuite, une clé d'accès à vie pour ${PRIX}.</span><span class="row">${payLink()}<button class="btn sm" data-act="goLic">Saisir une clé</button></span></div>`;
+ if(LIC.mode==='actif'&&LIC.days<=5)return`<div class="banner"><span>Votre accès se termine le ${frDate(LIC.until)}.</span><span class="row">${payLink()}<button class="btn sm" data-act="goLic">Saisir la nouvelle clé</button></span></div>`;
+ if(LIC.mode==='expire')return`<div class="banner red"><span>Votre accès a pris fin le ${frDate(LIC.until)}. Vos données restent consultables et exportables ; pour créer et modifier, achetez votre clé d'accès à vie (${PRIX}).</span><span class="row">${payLink()}<button class="btn sm pri" data-act="goLic">Saisir une clé</button></span></div>`;return''}
+const WRITE=new Set(['newF','newD','emit','avoir','accept','saveDoc','askIA','iaRel','newCli','saveCli','newItem','saveItem','addTask','addCharge','addLine','sample','cliInvoice','dup']);
+
+/* ===== calculs factures ===== */
+function totals(d){let ht=0;const by={};for(const l of d.lignes){const m=r2((Number(l.qte)||0)*(Number(l.pu)||0));ht+=m;const t=d.franchise?0:(Number(l.tva)||0);by[t]=(by[t]||0)+m}
+ let tva=0;const rates=Object.keys(by).map(t=>{const base=r2(by[t]),v=r2(base*Number(t)/100);tva+=v;return{t:Number(t),base,v}});ht=r2(ht);tva=r2(tva);return{ht,tva,ttc:r2(ht+tva),rates}}
+function nextNum(type,date){const y=(date||today()).slice(0,4),k=type+y;S.seq[k]=(S.seq[k]||0)+1;return({F:'F',D:'D',A:'AV'})[type]+y+'-'+String(S.seq[k]).padStart(4,'0')}
+function snapshot(){const s=S.settings;return{nom:s.nom,adresse:s.adresse,siret:s.siret,tvaIntra:s.tvaIntra,email:s.email,tel:s.tel,iban:s.iban,penalites:s.penalites,debits:s.debits}}
+const palier=d=>{const j=late(d);return j<=0?0:j<15?1:j<30?2:3};
+const inMonth=(s,m)=>String(s||'').slice(0,7)===(m||today().slice(0,7));
+const issued=()=>S.docs.filter(d=>(d.type==='F'&&d.statut!=='brouillon')||d.type==='A');
+const openInv=()=>S.docs.filter(d=>d.type==='F'&&d.statut==='a_payer');
+
+/* ===== IA ===== */
+async function ia(content,system,max){if(EMBED)throw new Error("l'IA fonctionne dans le fichier Adminia.html ouvert sur ordinateur");const k=S.settings.apiKey;if(!k)throw new Error('ajoutez votre clé API dans Réglages');
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:S.settings.model||'claude-haiku-5-5',max_tokens:max||1200,system,messages:[{role:'user',content}]})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('erreur '+r.status));return(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim()}
+const SYS=()=>`Tu es l'assistant administratif de l'entreprise « ${S.settings.nom||'notre entreprise'} », avec le niveau d'un titulaire de BTS Gestion de la PME et de BTS Comptabilité et Gestion. Réponds en français, de façon concrète et prête à l'emploi. N'invente jamais un chiffre, une date ou une référence absents de la demande. Pour toute question juridique, fiscale ou sociale qui engage l'entreprise, rappelle en une phrase de faire vérifier par un professionnel (expert-comptable, avocat).`;
+
+/* ===== navigation ===== */
+const IC={dash:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',docs:'<path d="M6 2h8l6 6v14H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',rel:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',cli:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/>',cat:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',pcs:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',tre:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 13h2"/>',tac:'<path d="M4 12l5 5L20 6"/>',rap:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v8"/>',ia:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const NAV=[['Ventes',[['dash','Tableau de bord','Accueil'],['docs','Factures et devis','Factures'],['rel','Relances','Relances'],['cli','Clients','Clients'],['cat','Catalogue','Catalogue']]],['Gestion',[['pcs','Justificatifs','Pièces'],['tre','Trésorerie','Trésorerie'],['tac','Tâches et échéances','Tâches'],['rap','Rapports','Rapports'],['calc','Calculs de gestion','Calculs']]],['Outils',[['ia','Assistant IA','IA'],['set','Réglages et clé d\'accès','Réglages']]]];
+const ALL=NAV.flatMap(g=>g[1]),BOT=['dash','docs','rel','pcs'];
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const GC={};NAV.forEach(([g,it],i)=>it.forEach(([k])=>{GC[k]=['var(--c1)','var(--c5)','var(--c2)'][i]}));GC.more='var(--c1)';
+
+/* ===== affichage jour / nuit ===== */
+const getTheme=()=>{try{return localStorage.getItem(KEY+'_theme')==='nuit'?'nuit':'jour'}catch(e){return document.documentElement.dataset.theme==='dark'?'nuit':'jour'}};
+function applyTheme(m){const d=m==='nuit';document.documentElement.setAttribute('data-theme',d?'dark':'light');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=d?'#121c2f':'#0b66e4'}
+function setTheme(m){applyTheme(m);try{localStorage.setItem(KEY+'_theme',m)}catch(e){}if(tab==='set'&&!$('#layer').innerHTML)render()}
+
+/* ===== stockage disponible ? ===== */
+const STOCK_OK=(()=>{try{localStorage.setItem(KEY+'_t','1');localStorage.removeItem(KEY+'_t');return true}catch(e){return false}})();
+const stockBanner=()=>STOCK_OK||EMBED?'':`<div class="banner red"><span>Ce navigateur n'enregistre pas les données de ce fichier : elles seront perdues à la fermeture. Sur téléphone et tablette, utilisez la version en ligne et installez-la.</span><a class="btn sm pri" href="${SITE}" target="_blank" rel="noopener">Ouvrir Adminia en ligne</a></div>`;
+
+/* ===== mises à jour sans nouveau téléchargement ===== */
+const LOCAL=!/^https?:$/.test(location.protocol),MK=KEY+'_maj';
+let MAJ={etat:'',info:null},INST=null;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(tab==='set'&&!$('#layer').innerHTML)render()});
+const majStock=()=>{try{return JSON.parse(localStorage.getItem(MK)||'null')}catch(e){return null}};
+async function majVerif(b,html,sig){try{const pk=await crypto.subtle.importKey('spki',b64u(PUBKEY.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pk,b64u(sig),new TextEncoder().encode('ADMUPD1\n'+b+'\n'+html))}catch(e){return false}}
+async function majCheck(manuel){
+ if(EMBED){if(manuel)toast("Les mises à jour se font dans l'application installée.");return}
+ const fin=(m)=>{if(manuel){toast(m);if(tab==='set'&&!$('#layer').innerHTML)render()}};
+ try{localStorage.setItem(KEY+'_majvu',new Date().toISOString())}catch(e){}
+ MAJ.etat='recherche';if(manuel&&tab==='set'&&!$('#layer').innerHTML)render();
+ const urls=LOCAL?MAJ_URLS:[new URL('maj/latest.json',location.href).href];
+ let m=null;for(const u of urls){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){m=await r.json();m.base=u;break}}catch(e){}}
+ if(!m||typeof m.b!=='number'){MAJ.etat='hors';return fin('Pas de connexion au serveur de mises à jour. Nouvel essai plus tard.')}
+ if(!LOCAL){if(m.b>BUILD){MAJ.etat='prete';MAJ.info={v:String(m.v||'')};majBandeau();return fin('Une nouvelle version est disponible : redémarrez Adminia.')}MAJ.etat='ajour';return fin('Vous avez la dernière version.')}
+ const st=majStock();
+ if(!(m.b>BUILD)||(st&&st.b>=m.b)){const p=st&&st.b>BUILD;MAJ.etat=p?'prete':'ajour';MAJ.info=p?st:null;if(p)majBandeau();return fin(p?'Une mise à jour est prête : redémarrez Adminia.':'Vous avez la dernière version.')}
+ try{const r=await fetch(new URL(m.file,m.base).href+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const html=await r.text();
+  if(!await majVerif(m.b,html,m.sig))throw new Error('signature');
+  const o={b:m.b,v:String(m.v||''),notes:String(m.notes||''),date:String(m.date||''),html,sig:m.sig};localStorage.setItem(MK,JSON.stringify(o));
+  MAJ.etat='prete';MAJ.info=o;majBandeau();fin('Mise à jour téléchargée : redémarrez Adminia pour l\'installer.')}
+ catch(e){MAJ.etat='erreur';fin("La mise à jour n'a pas pu être téléchargée. Nouvel essai plus tard.")}}
+function majBandeau(){if($('#majb'))return;const v=MAJ.info&&MAJ.info.v,d=document.createElement('div');d.id='majb';d.className='majb';d.setAttribute('role','status');
+ d.innerHTML=`<span>Nouvelle version d'Adminia prête${v?' ('+esc(v)+')':''}.</span><button class="btn sm pri" data-act="majGo">Redémarrer</button><button class="btn sm" data-act="majLater">Plus tard</button>`;document.body.appendChild(d)}
+function majInit(){if(EMBED)return;try{localStorage.removeItem(MK+'_essai');const st=majStock();if(st&&st.b<BUILD)localStorage.removeItem(MK)}catch(e){}
+ if(!LOCAL&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+ setTimeout(()=>majCheck(false),4000);setInterval(()=>majCheck(false),6*3600e3)}
+const appVue=()=>{const vu=(()=>{try{return localStorage.getItem(KEY+'_majvu')}catch(e){return null}})(),th=getTheme();
+ const et={recherche:'Recherche en cours…',prete:'<span class="tag ok">Mise à jour prête</span>',ajour:'<span class="tag ok">À jour</span>',hors:'<span class="tag warn">Serveur injoignable</span>',erreur:'<span class="tag warn">Échec du téléchargement</span>'}[MAJ.etat]||'';
+ return`<fieldset><legend>Affichage</legend><p class="note">Choisissez l'apparence de l'application.</p><div class="row"><button class="btn" data-act="themeSet" data-id="jour" aria-pressed="${th==='jour'}">Mode jour</button><button class="btn" data-act="themeSet" data-id="nuit" aria-pressed="${th==='nuit'}">Mode nuit</button></div></fieldset>
+ <fieldset><legend>Application et mises à jour</legend><p>Version <b>${esc(VERSION)}</b> · ${LOCAL?'fichier sur cet appareil':'version installable'} ${et}</p>
+ <p class="note">Les nouvelles versions arrivent toutes seules quand l'appareil est connecté à Internet : pas besoin de retélécharger Adminia. Vos données ne sont jamais touchées.${vu?' Dernière vérification : '+frDate(vu.slice(0,10))+'.':''}</p>
+ <div class="row"><button class="btn" data-act="majCheck">Rechercher une mise à jour</button>${MAJ.etat==='prete'?'<button class="btn pri" data-act="majGo">Redémarrer pour installer</button>':''}${INST?'<button class="btn pri" data-act="install">Installer sur cet appareil</button>':''}</div>
+ ${IOS&&!STANDALONE&&!LOCAL?'<p class="note">Sur iPhone ou iPad : touchez le bouton Partager de Safari, puis « Sur l\'écran d\'accueil ».</p>':''}
+ ${LOCAL?`<p class="note">Sur téléphone ou tablette, ouvrez la version en ligne et installez-la sur l'écran d'accueil : <a href="${SITE}" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>. Pour passer vos données d'un appareil à l'autre, utilisez Sauvegarde puis Restaurer.</p>`:`<p class="note">Sur ordinateur, vous pouvez aussi <a href="${DL_URL}">télécharger le fichier Adminia</a>.</p>`}</fieldset>`};
+const VIEWS={};
+function render(){$('#side').innerHTML=NAV.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([k,l])=>`<button class="nb" style="--ic:${GC[k]}" data-tab="${k}" aria-current="${k===tab}">${svg(k)}<span>${l}</span></button>`).join('')).join('');
+ $('#bot').innerHTML=ALL.filter(a=>BOT.includes(a[0])).map(([k,l,s])=>`<button class="nb" style="--ic:${GC[k]}" data-tab="${k}" aria-current="${k===tab}">${svg(k)}<span>${s}</span></button>`).join('')+`<button class="nb" data-act="more" aria-current="${!BOT.includes(tab)}">${svg('more')}<span>Plus</span></button>`;
+ VIEWS[tab]();$('#view').insertAdjacentHTML('afterbegin',(EMBED?'<div class="banner"><span>Aperçu : ici, l\'IA, l\'impression et les téléchargements sont désactivés. Pour tout utiliser, ouvrez le fichier Adminia.html dans Chrome ou Edge sur ordinateur.</span></div>':'')+licBanner())}
+function go(t){tab=t;try{localStorage.setItem(KEY+'_tab',t)}catch(x){}closeSheet();render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+
+/* ===== tableau de bord ===== */
+VIEWS.dash=()=>{const FA=issued().filter(d=>inMonth(d.date)),ca=r2(FA.reduce((s,d)=>s+totals(d).ht,0)),open=openInv(),due=r2(open.reduce((s,d)=>s+totals(d).ttc,0));
+ const lateL=open.filter(d=>late(d)>0).sort((a,b)=>late(b)-late(a)),lateSum=r2(lateL.reduce((s,d)=>s+totals(d).ttc,0));
+ const PM=S.pieces.filter(p=>inMonth(p.date)),dep=r2(PM.reduce((s,p)=>s+(Number(p.ttc)||0),0)),tvaC=r2(FA.reduce((s,d)=>s+totals(d).tva,0)),tvaD=r2(PM.reduce((s,p)=>s+(Number(p.tva)||0),0));
+ const soon=S.taches.filter(t=>!t.fait&&dd(today(),t.echeance)<=7).sort((a,b)=>a.echeance.localeCompare(b.echeance)),fc=forecast(13),low=fc.reduce((m,w)=>w.solde<m.solde?w:m,fc[0]||{solde:0});
+ $('#view').innerHTML=`<div class="head"><h2>${S.settings.nom?'Ce mois-ci':'Bienvenue'}</h2><div class="row"><button class="btn pri" data-act="newF">+ Facture</button><button class="btn" data-act="newD">+ Devis</button></div></div>
+ ${S.settings.nom?'':`<div class="card" style="margin-top:14px"><h3 style="margin:0">Pour commencer</h3><ol style="padding-left:20px"><li>Renseignez votre entreprise dans Réglages : nom, adresse, SIRET, TVA.</li><li>Ajoutez vos clients et vos prestations habituelles.</li><li>Créez votre première facture.</li></ol><div class="row"><button class="btn pri" data-act="goSet">Ouvrir les réglages</button><button class="btn" data-act="sample">Essayer avec un exemple</button></div></div>`}
+ <div class="kpis"><div class="card kpi"><div class="l">Chiffre d'affaires HT du mois</div><div class="v">${eur(ca)}</div></div>
+  <div class="card kpi"><div class="l">Reste à encaisser</div><div class="v">${eur(due)}</div><div class="note">${open.length} facture${open.length>1?'s':''}</div></div>
+  <div class="card kpi ${lateL.length?'alert':''}"><div class="l">En retard de paiement</div><div class="v">${eur(lateSum)}</div><div class="note">${lateL.length} facture${lateL.length>1?'s':''}</div></div>
+  <div class="card kpi"><div class="l">Dépenses du mois</div><div class="v">${eur(dep)}</div></div>
+  <div class="card kpi ${low&&low.solde<0?'alert':''}"><div class="l">Trésorerie la plus basse (13 semaines)</div><div class="v">${eur(low?low.solde:0)}</div><div class="note">${low?'semaine du '+frDate(ymd(low.a)):''}</div></div>
+  ${S.settings.franchise?'':`<div class="card kpi"><div class="l">TVA à reverser (estimation)</div><div class="v">${eur(tvaC-tvaD)}</div></div>`}</div>
+ <h3>À faire</h3>${lateL.length||soon.length?`<div class="list">${lateL.slice(0,6).map(d=>`<div class="card item"><div><div class="t">Relancer ${esc(d.client.nom)} · ${esc(d.num)}</div><div class="m"><span class="tag red">${late(d)} jours de retard</span></div></div><div class="amt">${eur(totals(d).ttc)}</div><div class="acts"><button class="btn sm pri" data-tab="rel">${PAL[palier(d)]}</button><button class="btn sm" data-act="paid" data-id="${d.id}">Marquer payée</button></div></div>`).join('')}${soon.slice(0,6).map(t=>`<div class="card item"><div><div class="t">${esc(t.titre)}</div><div class="m">${esc(t.cat)} · ${dd(today(),t.echeance)<0?'<span class="tag red">en retard</span>':'pour le '+frDate(t.echeance)}</div></div><div></div><div class="acts"><button class="btn sm" data-act="doneTask" data-id="${t.id}">Fait</button></div></div>`).join('')}</div>`:'<p class="note">Rien d\'urgent. Tout est à jour.</p>'}
+ <p class="note" style="margin-top:28px">Facturation électronique : depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques ; à partir du 1er septembre 2027, les PME, TPE et micro-entreprises devront aussi les émettre. Adminia met les mentions obligatoires, y compris les nouvelles, mais n'est pas une plateforme agréée.</p>`};
+
+/* ===== factures et devis ===== */
+function actions(d){const b=(a,l,c)=>`<button class="btn sm ${c||''}" data-act="${a}" data-id="${d.id}">${l}</button>`,v=b('view','Voir');
+ if(d.type==='F'){if(d.statut==='brouillon')return b('edit','Modifier')+b('emit','Émettre','pri')+b('del','Supprimer','danger');if(d.statut==='a_payer')return v+b('paid','Marquer payée','pri')+b('dup','Dupliquer')+b('avoir','Créer un avoir');return v+b('dup','Dupliquer')+(d.statut==='payee'?b('avoir','Créer un avoir'):'')}
+ if(d.type==='D')return v+b('edit','Modifier')+(d.statut==='envoye'?b('accept','Accepté : facturer','pri')+b('refuse','Refusé'):'')+b('dup','Dupliquer')+b('del','Supprimer','danger');return v}
+function docItem(d){const st=STAT[d.statut]||['',''],lt=d.type==='F'&&d.statut==='a_payer'&&late(d)>0;
+ return`<div class="card item"><div><div class="t">${TYPES[d.type]} ${esc(d.num||'brouillon')} · ${esc(d.client.nom||'Sans client')}</div><div class="m">${frDate(d.date)}${d.type==='A'?'':(d.type==='D'?' · valable jusqu\'au ':' · échéance ')+frDate(d.echeance)} · <span class="tag ${lt?'red':st[1]}">${lt?'En retard':st[0]}</span></div></div><div class="amt">${eur(totals(d).ttc)}</div><div class="acts">${actions(d)}</div></div>`}
+VIEWS.docs=()=>{const fl={tous:()=>true,factures:d=>d.type!=='D',devis:d=>d.type==='D',impayees:d=>d.type==='F'&&d.statut==='a_payer',brouillons:d=>d.statut==='brouillon'};
+ const list=S.docs.filter(fl[filt]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.num||'').localeCompare(a.num||''));
+ $('#view').innerHTML=`<div class="head"><h2>Factures et devis</h2><div class="row"><button class="btn pri" data-act="newF">+ Facture</button><button class="btn" data-act="newD">+ Devis</button></div></div>
+ <div class="chips">${[['tous','Tout'],['factures','Factures'],['devis','Devis'],['impayees','Impayées'],['brouillons','Brouillons']].map(([k,l])=>`<button class="btn sm" data-act="filt" data-id="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
+ ${list.length?`<div class="list">${list.map(docItem).join('')}</div>`:`<div class="card empty" style="margin-top:14px"><p>Aucun document ici.</p>${S.docs.length?'':'<button class="btn" data-act="sample">Charger un exemple</button>'}</div>`}
+ <p class="note" style="margin-top:18px">Une facture émise ne se modifie plus et ne se supprime pas : pour la corriger, créez un avoir.</p>`};
+function newDoc(type,cli){const s=S.settings,d0=today();return{id:uid(),type,num:'',date:d0,datePresta:d0,echeance:addDays(d0,type==='D'?30:s.delai),nature:'Prestation de services',client:cli?{nom:cli.nom,adresse:cli.adresse,email:cli.email,siren:cli.siren,pro:cli.pro}:{nom:'',adresse:'',email:'',siren:'',pro:true},lignes:[{des:'',qte:1,pu:0,tva:20}],notes:'',franchise:!!s.franchise,statut:type==='D'?'envoye':'brouillon',relances:[]}}
+function openEditor(d){EDIT=JSON.parse(JSON.stringify(d));const isD=d.type==='D';
+ sheet(`<div class="head"><h2>${isD?'Devis':'Facture'} ${EDIT.num?esc(EDIT.num):'brouillon'}</h2><button class="btn" data-act="close">Fermer</button></div>
+ <div class="grid2"><fieldset><legend>Client</legend>
+  ${S.clients.length?`<label>Client enregistré<select data-pick="cli"><option value="">Choisir…</option>${S.clients.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</select></label>`:''}
+  <label>Nom ou raison sociale<input data-f="client.nom" value="${esc(EDIT.client.nom)}" autocomplete="organization"></label>
+  <label>Adresse<textarea data-f="client.adresse" rows="2">${esc(EDIT.client.adresse)}</textarea></label>
+  <label>E-mail<input type="email" data-f="client.email" value="${esc(EDIT.client.email)}"></label>
+  <label>SIREN du client<input data-f="client.siren" inputmode="numeric" value="${esc(EDIT.client.siren)}"></label>
+  <label class="chk"><input type="checkbox" data-f="client.pro" ${EDIT.client.pro?'checked':''}> Client professionnel</label></fieldset>
+ <fieldset><legend>Dates</legend>
+  <label>Date du document<input type="date" data-f="date" value="${EDIT.date}"></label>
+  <label>${isD?'Début prévu':'Date de la prestation ou livraison'}<input type="date" data-f="datePresta" value="${EDIT.datePresta}"></label>
+  <label>${isD?'Devis valable jusqu\'au':'Échéance du paiement'}<input type="date" data-f="echeance" value="${EDIT.echeance}"></label>
+  <label>Nature de l'opération<select data-f="nature">${['Prestation de services','Livraison de biens','Mixte'].map(n=>`<option ${EDIT.nature===n?'selected':''}>${n}</option>`).join('')}</select></label></fieldset></div>
+ <h3>Lignes</h3>${S.catalogue.length?`<label>Ajouter depuis le catalogue<select data-pick="cat"><option value="">Choisir…</option>${S.catalogue.map(c=>`<option value="${c.id}">${esc(c.des)} · ${eur(c.pu)}${c.unite?' / '+esc(c.unite):''}</option>`).join('')}</select></label>`:''}<div id="lines"></div>
+ <button class="btn sm" data-act="addLine" style="margin-top:10px">+ Ajouter une ligne</button>
+ <label>Notes affichées sur le document<textarea data-f="notes" rows="2">${esc(EDIT.notes)}</textarea></label>
+ <div class="row sp" style="margin-top:16px"><div class="tot" id="tot"></div><div class="row"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveDoc">Enregistrer</button></div></div>`);drawLines()}
+function drawLines(){$('#lines').innerHTML=EDIT.lignes.map((l,i)=>`<div class="ln flex"><label class="w">Désignation<input data-l="${i}.des" value="${esc(l.des)}" placeholder="Ex. : main-d'œuvre, 4 heures"></label>
+ <label>Quantité<input data-l="${i}.qte" type="number" step="any" inputmode="decimal" value="${esc(l.qte)}"></label>
+ <label>Prix unitaire HT<input data-l="${i}.pu" type="number" step="0.01" inputmode="decimal" value="${esc(l.pu)}"></label>
+ ${EDIT.franchise?'':`<label>TVA<select data-l="${i}.tva">${[20,10,5.5,2.1,0].map(t=>`<option value="${t}" ${Number(l.tva)===t?'selected':''}>${String(t).replace('.',',')} %</option>`).join('')}</select></label>`}
+ <div class="lt"><span class="note">Total HT</span><b id="lt${i}">${eur(r2(l.qte*l.pu))}</b></div><button class="btn sm danger" data-act="delLine" data-id="${i}" aria-label="Retirer la ligne ${i+1}">Retirer</button></div>`).join('');drawTot()}
+function drawTot(){const t=totals(EDIT);$('#tot').textContent=EDIT.franchise?'Total '+eur(t.ttc):`HT ${eur(t.ht)} · TVA ${eur(t.tva)} · TTC ${eur(t.ttc)}`}
+$('#layer').addEventListener('input',e=>{if(!EDIT)return;const f=e.target.dataset.f,l=e.target.dataset.l;
+ if(f){const v=e.target.type==='checkbox'?e.target.checked:e.target.value;const p=f.split('.');if(p.length===2)EDIT[p[0]][p[1]]=v;else EDIT[f]=v}
+ if(l){const[i,k]=l.split('.');EDIT.lignes[i][k]=k==='des'?e.target.value:Number(e.target.value);const c=$('#lt'+i);if(c)c.textContent=eur(r2(EDIT.lignes[i].qte*EDIT.lignes[i].pu));drawTot()}});
+$('#layer').addEventListener('change',e=>{if(!EDIT)return;const el=e.target;
+ if(el.dataset.l&&el.tagName==='SELECT'){const[i,k]=el.dataset.l.split('.');EDIT.lignes[i][k]=Number(el.value);drawTot();return}
+ if(el.dataset.pick==='cli'&&el.value){const c=S.clients.find(x=>x.id===el.value);EDIT.client={nom:c.nom,adresse:c.adresse,email:c.email,siren:c.siren,pro:c.pro};openEditor(EDIT);return}
+ if(el.dataset.pick==='cat'&&el.value){const c=S.catalogue.find(x=>x.id===el.value),blankL=EDIT.lignes.findIndex(l=>!l.des&&!Number(l.pu)),L={des:c.des+(c.unite?' ('+c.unite+')':''),qte:1,pu:Number(c.pu),tva:Number(c.tva)};if(blankL>=0)EDIT.lignes[blankL]=L;else EDIT.lignes.push(L);el.value='';drawLines()}});
+function check(d){const s=d.vendeur||S.settings,m=[];if(!s.nom)m.push('le nom de votre entreprise');if(!s.adresse)m.push('votre adresse');if(!s.siret)m.push('votre SIRET');if(!d.client.nom)m.push('le nom du client');if(!d.lignes.some(l=>l.des&&Number(l.qte)&&Number(l.pu)))m.push('au moins une ligne complète');if(!d.franchise&&!s.tvaIntra)m.push('votre n° de TVA intracommunautaire');return m}
+function upsertClient(c){if(!c.nom)return;if(!S.clients.some(x=>x.nom.trim().toLowerCase()===c.nom.trim().toLowerCase()))S.clients.push({id:uid(),nom:c.nom,adresse:c.adresse||'',email:c.email||'',tel:'',siren:c.siren||'',pro:!!c.pro,notes:''})}
+
+/* ===== document imprimable ===== */
+function docBody(d){const v=d.vendeur||snapshot(),t=totals(d),T=TYPES[d.type],c=d.client,ref=d.ref?S.docs.find(x=>x.id===d.ref):null;
+ const rows=d.lignes.map(l=>`<tr><td>${esc(l.des)}</td><td class="n">${esc(l.qte)}</td><td class="n">${eur(l.pu)}</td>${d.franchise?'':`<td class="n">${String(l.tva).replace('.',',')} %</td>`}<td class="n">${eur(r2(l.qte*l.pu))}</td></tr>`).join('');
+ const m=["Nature de l'opération : "+d.nature];
+ if(d.type==='F'){m.push("Date d'échéance : "+frDate(d.echeance),'Pénalités de retard : '+v.penalites);if(c.pro)m.push('Indemnité forfaitaire pour frais de recouvrement : 40 €');m.push('Escompte pour paiement anticipé : néant');if(v.iban)m.push('Règlement par virement : '+v.iban)}
+ if(d.type==='D')m.push("Devis valable jusqu'au "+frDate(d.echeance));if(d.type==='A'&&ref)m.push('Avoir sur la facture '+ref.num+' du '+frDate(ref.date));
+ if(d.franchise)m.push('TVA non applicable, art. 293 B du CGI');else if(v.debits)m.push("Option pour le paiement de la taxe d'après les débits");
+ return`<div class="doc"><div class="top"><div><h1>${T}</h1><p><b>N° ${esc(d.num)}</b><br>Date : ${frDate(d.date)}${d.type==='A'?'':'<br>'+(d.type==='D'?'Début prévu : ':'Date de la prestation : ')+frDate(d.datePresta)}</p></div>
+ <div class="box"><b>${esc(v.nom)}</b><br>${nl(v.adresse)}<br>SIRET : ${esc(v.siret)}${!d.franchise&&v.tvaIntra?'<br>TVA : '+esc(v.tvaIntra):''}${v.email?'<br>'+esc(v.email):''}${v.tel?'<br>'+esc(v.tel):''}</div></div>
+ <div class="box cli"><b>${esc(c.nom)}</b><br>${nl(c.adresse)}${c.siren?'<br>SIREN : '+esc(c.siren):''}</div>
+ <table><thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th>${d.franchise?'':'<th class="n">TVA</th>'}<th class="n">Total HT</th></tr></thead><tbody>${rows}</tbody></table>
+ <table class="tt"><tr><td>Total HT</td><td class="n">${eur(t.ht)}</td></tr>${d.franchise?'':t.rates.map(r=>`<tr><td>TVA ${String(r.t).replace('.',',')} % sur ${eur(r.base)}</td><td class="n">${eur(r.v)}</td></tr>`).join('')}<tr><td><b>Total ${d.franchise?'à payer':'TTC'}</b></td><td class="n"><b>${eur(t.ttc)}</b></td></tr></table>
+ ${d.notes?'<p>'+nl(d.notes)+'</p>':''}<div class="mm">${m.map(esc).join('<br>')}</div>${d.type==='D'?'<div class="sig">Bon pour accord, date et signature du client :</div>':''}</div>`}
+const DOCCSS='.doc h1{font-size:26px;margin:0;color:#0072b2}.doc .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.doc .box{border:1px solid #ccd;padding:10px 12px;border-radius:6px}.doc .cli{margin:14px 0 0 auto;width:fit-content;max-width:100%}.doc table{width:100%;border-collapse:collapse;margin-top:18px}.doc th,.doc td{border-bottom:1px solid #dde;padding:7px;text-align:left}.doc .n{text-align:right;white-space:nowrap}.doc .tt{margin-left:auto;width:auto;min-width:260px}.doc .tt td{border:0;padding:3px 7px}.doc .mm{margin-top:20px;font-size:12px;color:#444}.doc .sig{margin-top:24px;border:1px dashed #99a;height:80px;padding:8px;color:#666}';
+const docFile=d=>`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${TYPES[d.type]} ${esc(d.num)}</title><style>body{font:14px/1.45 Arial,sans-serif;color:#111;max-width:800px;margin:30px auto;padding:0 20px}${DOCCSS}@media print{.np{display:none}body{margin:0}}</style></head><body><p class="np"><button onclick="window.print()">Imprimer ou enregistrer en PDF</button></p>${docBody(d)}</body></html>`;
+function showDoc(d){sheet(`<style>${DOCCSS}</style><div class="head"><h2>${TYPES[d.type]} ${esc(d.num)}</h2><div class="row"><button class="btn pri" data-act="printDoc" data-id="${d.id}">Imprimer ou PDF</button><button class="btn" data-act="dlDoc" data-id="${d.id}">Télécharger</button><button class="btn" data-act="close">Fermer</button></div></div><div class="paper">${docBody(d)}</div>`)}
+
+/* ===== relances ===== */
+function relance(d,p){const v=d.vendeur||S.settings,t=totals(d),n=d.num,dt=frDate(d.date),ech=frDate(d.echeance),m=eur(t.ttc),sig=v.nom+'\n'+v.adresse,ind=d.client.pro?" ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement":'';
+ if(p<=1)return{s:'Rappel : facture '+n,b:`Bonjour,\n\nSauf erreur de notre part, la facture ${n} du ${dt}, d'un montant de ${m}, arrivée à échéance le ${ech}, n'a pas encore été réglée.\n\nPourriez-vous nous indiquer la date prévue de règlement ? Si le paiement a été effectué entre-temps, merci de ne pas tenir compte de ce message.\n\nBien cordialement,\n${sig}`};
+ if(p===2)return{s:'Relance : facture '+n+' impayée',b:`Bonjour,\n\nMalgré notre précédent rappel, la facture ${n} du ${dt}, d'un montant de ${m}, échue depuis le ${ech}, reste impayée à ce jour.\n\nNous vous remercions de procéder à son règlement sous 8 jours. Nous vous rappelons que tout retard de paiement entraîne l'application de pénalités de retard (${v.penalites})${ind}, conformément à nos conditions de vente.\n\nCordialement,\n${sig}`};
+ return{s:'Mise en demeure de payer : facture '+n,b:`À envoyer en lettre recommandée avec accusé de réception\n\n${d.client.nom}\n${d.client.adresse}\n\nObjet : mise en demeure de payer – facture ${n}\n\nMadame, Monsieur,\n\nMalgré nos relances, la facture ${n} du ${dt}, d'un montant de ${m}, échue le ${ech}, demeure impayée.\n\nPar la présente, nous vous mettons en demeure de nous régler cette somme dans un délai de 8 jours à compter de la réception de ce courrier, majorée des pénalités de retard prévues${ind}.\n\nÀ défaut de règlement dans ce délai, nous nous réserverons le droit d'engager une procédure de recouvrement judiciaire, notamment une injonction de payer.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\n\n${sig}`}}
+VIEWS.rel=()=>{const open=openInv().sort((a,b)=>late(b)-late(a));
+ $('#view').innerHTML=`<div class="head"><h2>Relances</h2></div><p class="note">Le palier dépend du retard : rappel courtois jusqu'à 14 jours, relance ferme de 15 à 29 jours, mise en demeure à partir de 30 jours. Relisez avant d'envoyer.</p>
+ ${open.length?open.map(d=>{const p=Math.max(1,palier(d)),R=relance(d,p),j=late(d),mail=d.client.email;
+ return`<div class="card" style="margin-top:14px"><div class="item"><div><div class="t">${esc(d.num)} · ${esc(d.client.nom)}</div><div class="m"><span class="tag ${j>0?'red':''}">${j>0?j+' jours de retard':'échéance le '+frDate(d.echeance)}</span></div></div><div class="amt">${eur(totals(d).ttc)}</div></div>
+ <label>Palier<select data-pal="${d.id}">${[1,2,3].map(x=>`<option value="${x}" ${x===p?'selected':''}>${PAL[x]}</option>`).join('')}</select></label>
+ <label>Objet<input id="rs_${d.id}" value="${esc(R.s)}"></label><label>Message<textarea id="rb_${d.id}" rows="8">${esc(R.b)}</textarea></label>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-act="copyRel" data-id="${d.id}">Copier</button>${mail?`<button class="btn sm" data-act="mailRel" data-id="${d.id}">Ouvrir dans ma messagerie</button>`:''}<button class="btn sm" data-act="iaRel" data-id="${d.id}">Adapter avec l'IA</button><button class="btn sm pri" data-act="logRel" data-id="${d.id}">Marquer comme envoyée</button></div>
+ ${mail?`<p class="note">Destinataire : ${esc(mail)}</p>`:''}${(d.relances||[]).length?`<p class="note">Déjà envoyées : ${d.relances.map(r=>frDate(r.date)+' ('+PAL[r.p]+')').join(', ')}</p>`:''}</div>`}).join(''):'<div class="card empty" style="margin-top:14px">Aucune facture à relancer.</div>'}`};
+
+/* ===== clients ===== */
+function cliStats(nom){const k=nom.trim().toLowerCase(),D=S.docs.filter(d=>(d.client.nom||'').trim().toLowerCase()===k);return{ca:r2(D.filter(d=>(d.type==='F'&&d.statut!=='brouillon')||d.type==='A').reduce((s,d)=>s+totals(d).ht,0)),du:r2(D.filter(d=>d.type==='F'&&d.statut==='a_payer').reduce((s,d)=>s+totals(d).ttc,0)),n:D.length}}
+VIEWS.cli=()=>{const L=S.clients.filter(c=>!qCli||(c.nom+' '+c.email).toLowerCase().includes(qCli.toLowerCase())).sort((a,b)=>a.nom.localeCompare(b.nom));
+ $('#view').innerHTML=`<div class="head"><h2>Clients</h2><button class="btn pri" data-act="newCli">+ Client</button></div>
+ <label>Rechercher<input id="qcli" value="${esc(qCli)}" placeholder="Nom ou e-mail"></label>
+ ${L.length?`<div class="list">${L.map(c=>{const st=cliStats(c.nom);return`<div class="card item"><div><div class="t">${esc(c.nom)}</div><div class="m">${esc(c.email||'Pas d\'e-mail')}${c.tel?' · '+esc(c.tel):''} · ${c.pro?'Professionnel':'Particulier'}${st.du?` · <span class="tag warn">${eur(st.du)} à encaisser</span>`:''}</div></div><div class="amt">${eur(st.ca)}<div class="note" style="font:13px Inter">CA HT total</div></div><div class="acts"><button class="btn sm pri" data-act="cliInvoice" data-id="${c.id}">Nouvelle facture</button><button class="btn sm" data-act="editCli" data-id="${c.id}">Modifier</button>${st.n?'':`<button class="btn sm danger" data-act="delCli" data-id="${c.id}">Supprimer</button>`}</div></div>`}).join('')}</div>`:`<div class="card empty" style="margin-top:14px">${S.clients.length?'Aucun client trouvé.':'Vos clients s\'ajoutent ici automatiquement quand vous faites une facture, ou avec « + Client ».'}</div>`}`;
+ const q=$('#qcli');q.oninput=()=>{qCli=q.value;const pos=q.selectionStart;VIEWS.cli();const n=$('#qcli');n.focus();n.setSelectionRange(pos,pos)}};
+function cliForm(c){c=c||{id:'',nom:'',adresse:'',email:'',tel:'',siren:'',pro:true,notes:''};sheet(`<div class="head"><h2>${c.id?'Modifier le client':'Nouveau client'}</h2><button class="btn" data-act="close">Fermer</button></div><div id="cf" data-id="${c.id}">
+ <label>Nom ou raison sociale<input data-x="nom" value="${esc(c.nom)}"></label><label>Adresse<textarea data-x="adresse" rows="2">${esc(c.adresse)}</textarea></label>
+ <div class="flex"><label>E-mail<input type="email" data-x="email" value="${esc(c.email)}"></label><label>Téléphone<input type="tel" data-x="tel" value="${esc(c.tel)}"></label><label>SIREN<input data-x="siren" inputmode="numeric" value="${esc(c.siren)}"></label></div>
+ <label class="chk"><input type="checkbox" data-x="pro" ${c.pro?'checked':''}> Client professionnel</label><label>Notes internes<textarea data-x="notes" rows="2">${esc(c.notes)}</textarea></label>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveCli">Enregistrer</button></div></div>`)}
+
+/* ===== catalogue ===== */
+VIEWS.cat=()=>{$('#view').innerHTML=`<div class="head"><h2>Catalogue</h2><button class="btn pri" data-act="newItem">+ Article ou prestation</button></div><p class="note">Vos prestations et produits habituels, à ajouter en un geste dans une facture ou un devis.</p>
+ ${S.catalogue.length?`<div class="list">${S.catalogue.map(c=>`<div class="card item"><div><div class="t">${esc(c.des)}</div><div class="m">${c.unite?'par '+esc(c.unite)+' · ':''}${S.settings.franchise?'TVA non applicable':'TVA '+String(c.tva).replace('.',',')+' %'}</div></div><div class="amt">${eur(c.pu)} HT</div><div class="acts"><button class="btn sm" data-act="editItem" data-id="${c.id}">Modifier</button><button class="btn sm danger" data-act="delItem" data-id="${c.id}">Supprimer</button></div></div>`).join('')}</div>`:'<div class="card empty" style="margin-top:14px">Aucun article pour l\'instant.</div>'}`};
+function itemForm(c){c=c||{id:'',des:'',unite:'',pu:0,tva:20};sheet(`<div class="head"><h2>${c.id?'Modifier':'Nouvel article'}</h2><button class="btn" data-act="close">Fermer</button></div><div id="if" data-id="${c.id}">
+ <label>Désignation<input data-x="des" value="${esc(c.des)}" placeholder="Ex. : heure de main-d'œuvre"></label>
+ <div class="flex"><label>Unité<input data-x="unite" value="${esc(c.unite)}" placeholder="heure, m², pièce…"></label><label>Prix unitaire HT<input type="number" step="0.01" inputmode="decimal" data-x="pu" value="${esc(c.pu)}"></label><label>TVA %<select data-x="tva">${[20,10,5.5,2.1,0].map(t=>`<option value="${t}" ${Number(c.tva)===t?'selected':''}>${String(t).replace('.',',')} %</option>`).join('')}</select></label></div>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveItem">Enregistrer</button></div></div>`)}
+
+/* ===== justificatifs ===== */
+const COMPTES=[['606','Fournitures, petit matériel, énergie'],['601','Matières premières'],['607','Marchandises'],['604','Sous-traitance, prestations'],['613','Locations'],['615','Entretien et réparations'],['616','Assurances'],['618','Documentation, abonnements'],['622','Honoraires'],['623','Publicité'],['625','Déplacements, repas'],['626','Poste et télécommunications'],['627','Frais bancaires'],['2183','Matériel informatique']];
+const EXTRACT="Lis ce justificatif (facture fournisseur, ticket ou note de frais) et renvoie uniquement un objet JSON avec ces clés : date (AAAA-MM-JJ), fournisseur, numero, libelle (courte description), compte (numéro du plan comptable général le plus probable parmi 601, 604, 606, 607, 613, 615, 616, 618, 622, 623, 625, 626, 627, 2183), ht, tva, ttc (nombres en euros, point décimal), taux (taux de TVA principal en %). Mets null pour une valeur illisible. N'invente rien.";
+const b64f=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+const canAI=()=>!EMBED&&!!S.settings.apiKey&&LIC.ok;
+async function addFiles(files){for(const f of files){const p={id:uid(),date:today(),fournisseur:'',numero:'',libelle:f.name,compte:'606',ht:0,tva:0,ttc:0,taux:20,etat:canAI()?'lecture':'manuel'};S.pieces.unshift(p);save();if(tab==='pcs')VIEWS.pcs();
+ if(!canAI())continue;
+ try{if(!/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(f.type))throw new Error('format non pris en charge (JPEG, PNG, WebP, GIF ou PDF)');
+  const data=await b64f(f),blk=f.type==='application/pdf'?{type:'document',source:{type:'base64',media_type:'application/pdf',data}}:{type:'image',source:{type:'base64',media_type:f.type,data}};
+  const t=await ia([blk,{type:'text',text:EXTRACT}],'Tu extrais les données de pièces comptables françaises. Tu réponds uniquement par un objet JSON valide.',600);
+  const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  Object.assign(p,{date:j.date||p.date,fournisseur:j.fournisseur||'',numero:j.numero||'',libelle:j.libelle||p.libelle,compte:String(j.compte||'606'),ht:r2(j.ht),tva:r2(j.tva),ttc:r2(j.ttc),taux:Number(j.taux)||0,etat:'lu'})}
+ catch(err){p.etat='erreur';toast('Lecture de '+f.name+' impossible : '+err.message)}save();if(tab==='pcs')VIEWS.pcs()}}
+const pbad=p=>Math.abs(r2((Number(p.ht)||0)+(Number(p.tva)||0))-r2(p.ttc))>0.02;
+VIEWS.pcs=()=>{const P=S.pieces,tot=k=>r2(P.reduce((s,p)=>s+(Number(p[k])||0),0));
+ $('#view').innerHTML=`<div class="head"><h2>Justificatifs</h2><button class="btn" data-act="csv" ${P.length?'':'disabled'}>Exporter pour le comptable</button></div>
+ <label class="drop" id="drop"><input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" style="display:none"><b>Ajouter des factures fournisseurs, tickets ou notes de frais</b><br><span class="note">${canAI()?"L'IA lit la date, le fournisseur, les montants et propose un compte.":(EMBED?'Dans cet aperçu, saisissez les montants à la main.':'Sans clé API, saisissez les montants à la main.')}</span></label>
+ ${P.length?`<div class="card" style="margin-top:14px"><div class="row sp"><b>${P.length} justificatif${P.length>1?'s':''}</b><span>HT ${eur(tot('ht'))} · TVA ${eur(tot('tva'))} · <b>TTC ${eur(tot('ttc'))}</b></span></div></div>
+ <div class="list">${P.map(p=>`<div class="card flex">
+  <label>Date<input type="date" data-p="${p.id}.date" value="${esc(p.date)}"></label><label class="w">Fournisseur<input data-p="${p.id}.fournisseur" value="${esc(p.fournisseur)}"></label><label class="w">Libellé<input data-p="${p.id}.libelle" value="${esc(p.libelle)}"></label>
+  <label class="w">Compte<select data-p="${p.id}.compte">${COMPTES.map(([c,l])=>`<option value="${c}" ${p.compte===c?'selected':''}>${c} · ${l}</option>`).join('')}</select></label>
+  <label>HT<input type="number" step="0.01" inputmode="decimal" data-p="${p.id}.ht" value="${esc(p.ht)}"></label><label>TVA<input type="number" step="0.01" inputmode="decimal" data-p="${p.id}.tva" value="${esc(p.tva)}"></label><label>TTC<input type="number" step="0.01" inputmode="decimal" data-p="${p.id}.ttc" value="${esc(p.ttc)}"></label>
+  <div class="row">${p.etat==='lecture'?'<span class="tag">Lecture en cours…</span>':p.etat==='erreur'?'<span class="tag red">À saisir</span>':pbad(p)?'<span class="tag warn">HT + TVA ≠ TTC</span>':'<span class="tag ok">Vérifié</span>'}<button class="btn sm danger" data-act="delPiece" data-id="${p.id}">Supprimer</button></div></div>`).join('')}</div>`:''}`;
+ const dz=$('#drop'),fi=$('#files');fi.onchange=()=>{if(!LIC.ok){toast('Accès terminé : saisissez une clé dans Réglages.');fi.value='';return}addFiles([...fi.files]);fi.value=''};
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');if(LIC.ok)addFiles([...e.dataTransfer.files])}};
+
+/* ===== trésorerie ===== */
+const FREQ={hebdomadaire:0,mensuel:1,trimestriel:3,annuel:12};
+function occ(c,a,b){const res=[];let d=pd(c.prochaine),g=0;if(!d)return res;const next=x=>c.frequence==='hebdomadaire'?new Date(x.getFullYear(),x.getMonth(),x.getDate()+7):new Date(x.getFullYear(),x.getMonth()+(FREQ[c.frequence]||1),x.getDate());
+ while(d<a&&g++<600)d=next(d);while(d<b&&g++<1200){res.push(d);d=next(d)}return res}
+function forecast(n){const s=pd(today()),out=[];let solde=Number(S.treso)||0;
+ for(let w=0;w<n;w++){const a=new Date(s.getFullYear(),s.getMonth(),s.getDate()+7*w),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7);let enc=0,dec=0;
+  for(const d of openInv()){const e=pd(d.echeance);if((w===0&&e<b)||(e>=a&&e<b))enc+=totals(d).ttc}
+  for(const c of S.charges)dec+=occ(c,a,b).length*(Number(c.montant)||0);solde=r2(solde+enc-dec);out.push({a,enc:r2(enc),dec:r2(dec),solde})}return out}
+VIEWS.tre=()=>{const F=forecast(13),mx=Math.max(1,...F.map(w=>Math.abs(w.solde))),low=F.reduce((m,w)=>w.solde<m.solde?w:m,F[0]);
+ $('#view').innerHTML=`<div class="head"><h2>Trésorerie prévisionnelle</h2></div><p class="note">Projection sur 13 semaines : votre solde actuel, plus les factures à encaisser à leur échéance (les factures en retard comptent dans la première semaine), moins vos charges récurrentes.</p>
+ <div class="grid2"><div class="card"><label style="margin:0">Solde bancaire actuel (€)<input type="number" step="0.01" inputmode="decimal" id="solde" value="${esc(S.treso)}"></label>
+  <div class="res">${eur(low.solde)}<small>point le plus bas, semaine du ${frDate(ymd(low.a))}${low.solde<0?' : prévoyez une solution (relances, report de dépense, financement)':''}</small></div></div>
+ <div class="card"><b>Charges récurrentes</b>${S.charges.length?`<div class="list">${S.charges.map(c=>`<div class="item"><div><div class="t">${esc(c.libelle)}</div><div class="m">${esc(c.frequence)} · prochaine le ${frDate(c.prochaine)}</div></div><div class="amt">${eur(c.montant)}</div><div class="acts"><button class="btn sm danger" data-act="delCharge" data-id="${c.id}">Supprimer</button></div></div>`).join('')}</div>`:'<p class="note">Loyer, assurance, abonnements, remboursement de prêt…</p>'}
+  <div class="flex" id="chf" style="margin-top:10px"><label class="w">Libellé<input data-x="libelle" placeholder="Ex. : loyer du local"></label><label>Montant (€)<input type="number" step="0.01" inputmode="decimal" data-x="montant"></label><label>Fréquence<select data-x="frequence">${Object.keys(FREQ).map(f=>`<option ${f==='mensuel'?'selected':''}>${f}</option>`).join('')}</select></label><label>Prochaine date<input type="date" data-x="prochaine" value="${today()}"></label><button class="btn pri" data-act="addCharge">Ajouter</button></div></div></div>
+ <h3>Solde projeté par semaine</h3><div class="card"><div class="bars">${F.map(w=>`<div class="bar"><span>${frDate(ymd(w.a)).slice(0,5)}</span><div class="bt"><div class="bf ${w.solde<0?'neg':''}" style="width:${Math.max(2,Math.abs(w.solde)/mx*100)}%"></div></div><span class="bv">${eur(w.solde)}</span></div>`).join('')}</div>
+ <div class="scroll" style="overflow-x:auto"><table class="t"><thead><tr><th>Semaine du</th><th class="n">Encaissements</th><th class="n">Décaissements</th><th class="n">Solde fin de semaine</th></tr></thead><tbody>${F.map(w=>`<tr><td>${frDate(ymd(w.a))}</td><td class="n">${eur(w.enc)}</td><td class="n">${eur(w.dec)}</td><td class="n" style="${w.solde<0?'color:var(--red)':''}">${eur(w.solde)}</td></tr>`).join('')}</tbody></table></div></div>`;
+ $('#solde').onchange=e=>{S.treso=r2(e.target.value);save();VIEWS.tre()}};
+
+/* ===== tâches et échéances ===== */
+const CATS=['Administratif','Fiscal','Social','Commercial','Banque','Autre'],REPS={aucune:0,hebdomadaire:-1,mensuelle:1,trimestrielle:3,annuelle:12};
+function doneTask(t){t.fait=true;t.faitLe=today();const r=REPS[t.rep];if(r){const d=pd(t.echeance),n=r===-1?new Date(d.getFullYear(),d.getMonth(),d.getDate()+7):new Date(d.getFullYear(),d.getMonth()+r,d.getDate());S.taches.push({id:uid(),titre:t.titre,cat:t.cat,rep:t.rep,echeance:ymd(n),fait:false})}}
+VIEWS.tac=()=>{const T=S.taches,todo=T.filter(t=>!t.fait).sort((a,b)=>a.echeance.localeCompare(b.echeance)),done=T.filter(t=>t.fait).sort((a,b)=>(b.faitLe||'').localeCompare(a.faitLe||'')).slice(0,10);
+ const it=t=>{const j=dd(today(),t.echeance);return`<div class="card item"><div><div class="t">${esc(t.titre)}</div><div class="m">${esc(t.cat)}${t.rep&&t.rep!=='aucune'?' · '+esc(t.rep):''} · ${t.fait?'faite le '+frDate(t.faitLe):j<0?'<span class="tag red">en retard de '+(-j)+' j</span>':j===0?'<span class="tag warn">aujourd\'hui</span>':'pour le '+frDate(t.echeance)}</div></div><div></div><div class="acts">${t.fait?'':`<button class="btn sm pri" data-act="doneTask" data-id="${t.id}">Fait</button>`}<button class="btn sm danger" data-act="delTask" data-id="${t.id}">Supprimer</button></div></div>`};
+ $('#view').innerHTML=`<div class="head"><h2>Tâches et échéances</h2><button class="btn" data-act="seedTasks">Ajouter les rappels courants</button></div>
+ <div class="card flex" id="tf" style="margin-top:12px"><label class="w">Tâche<input data-x="titre" placeholder="Ex. : déclarer le chiffre d'affaires du trimestre"></label><label>Pour le<input type="date" data-x="echeance" value="${addDays(today(),7)}"></label><label>Catégorie<select data-x="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Répétition<select data-x="rep">${Object.keys(REPS).map(r=>`<option>${r}</option>`).join('')}</select></label><button class="btn pri" data-act="addTask">Ajouter</button></div>
+ <h3>À faire</h3>${todo.length?`<div class="list">${todo.map(it).join('')}</div>`:'<p class="note">Aucune tâche en attente.</p>'}
+ ${done.length?`<h3>Faites récemment</h3><div class="list">${done.map(it).join('')}</div>`:''}
+ <p class="note" style="margin-top:20px">Les dates des déclarations fiscales et sociales dépendent de votre statut et de vos options : vérifiez-les sur impots.gouv.fr, urssaf.fr ou auprès de votre expert-comptable, puis ajoutez-les ici avec la bonne répétition.</p>`};
+
+/* ===== rapports ===== */
+function months(n){const d=new Date(),r=[];for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);r.push(x.getFullYear()+'-'+pad(x.getMonth()+1))}return r}
+VIEWS.rap=()=>{const M=months(12),I=issued(),ca=M.map(m=>r2(I.filter(d=>inMonth(d.date,m)).reduce((s,d)=>s+totals(d).ht,0))),dep=M.map(m=>r2(S.pieces.filter(p=>inMonth(p.date,m)).reduce((s,p)=>s+(Number(p.ht)||0),0)));
+ const mx=Math.max(1,...ca,...dep),lab=m=>new Date(Number(m.slice(0,4)),Number(m.slice(5))-1,1).toLocaleDateString('fr-FR',{month:'short',year:'2-digit'});
+ const by={};I.forEach(d=>{const k=d.client.nom||'Sans nom';by[k]=r2((by[k]||0)+totals(d).ht)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5),tot=r2(ca.reduce((a,b)=>a+b,0));
+ const paidL=S.docs.filter(d=>d.type==='F'&&d.statut==='payee'&&d.payeLe),dso=paidL.length?Math.round(paidL.reduce((s,d)=>s+dd(d.date,d.payeLe),0)/paidL.length):null;
+ const Dv=S.docs.filter(d=>d.type==='D'&&(d.statut==='accepte'||d.statut==='refuse')),conv=Dv.length?Dv.filter(d=>d.statut==='accepte').length/Dv.length*100:null;
+ $('#view').innerHTML=`<div class="head"><h2>Rapports</h2></div>
+ <div class="kpis"><div class="card kpi"><div class="l">CA HT sur 12 mois</div><div class="v">${eur(tot)}</div></div><div class="card kpi"><div class="l">Délai moyen de paiement</div><div class="v">${dso===null?'—':dso+' jours'}</div><div class="note">sur les factures payées</div></div><div class="card kpi"><div class="l">Devis acceptés</div><div class="v">${conv===null?'—':pct(conv)}</div><div class="note">parmi les devis acceptés ou refusés</div></div><div class="card kpi"><div class="l">Résultat approché sur 12 mois</div><div class="v">${eur(tot-dep.reduce((a,b)=>a+b,0))}</div><div class="note">CA HT moins dépenses HT saisies</div></div></div>
+ <h3>Chiffre d'affaires et dépenses HT par mois</h3><div class="card"><div class="bars">${M.map((m,i)=>`<div class="bar"><span>${lab(m)}</span><div><div class="bt" title="CA"><div class="bf" style="width:${ca[i]/mx*100}%"></div></div><div class="bt" style="margin-top:3px" title="Dépenses"><div class="bf neg" style="width:${dep[i]/mx*100}%"></div></div></div><span class="bv">${eur(ca[i])}<br><span class="note">${eur(dep[i])}</span></span></div>`).join('')}</div><p class="note">Barre bleue : chiffre d'affaires. Barre orange : dépenses.</p></div>
+ <h3>Meilleurs clients</h3>${top.length?`<div class="card"><div class="bars">${top.map(([n,v])=>`<div class="bar" style="grid-template-columns:minmax(0,160px) minmax(0,1fr) auto"><span>${esc(n)}</span><div class="bt"><div class="bf" style="width:${v/Math.max(1,top[0][1])*100}%"></div></div><span class="bv">${eur(v)}</span></div>`).join('')}</div></div>`:'<p class="note">Pas encore de facture émise.</p>'}`};
+
+/* ===== calculs de gestion ===== */
+const CD={cr:100,tx:30,mode:'marge',tvaPV:20,cf:24000,tmcv:40,caAn:60000,mt:100,tvaC:20,sens:'ht',net:2000,chg:400,cot:25,h:100,imp:1000,tp:10,jr:30,pro:true};
+function cv(k){const v=(S.calc||{})[k];return v===undefined?CD[k]:v}
+VIEWS.calc=()=>{const n=(k,l,st)=>`<label>${l}<input type="number" step="${st||'any'}" inputmode="decimal" data-c="${k}" value="${esc(cv(k))}"></label>`;
+ $('#view').innerHTML=`<div class="head"><h2>Calculs de gestion</h2></div><p class="note">Des outils de niveau BTS pour fixer vos prix et suivre votre rentabilité. Les résultats se mettent à jour pendant la saisie.</p>
+ <div class="grid2">
+ <div class="card"><b>Prix de vente</b><div class="flex">${n('cr','Coût de revient HT (€)')}${n('tx','Taux (%)')}<label>Le taux est un<select data-c="mode"><option value="marge" ${cv('mode')==='marge'?'selected':''}>taux de marge (sur le coût)</option><option value="marque" ${cv('mode')==='marque'?'selected':''}>taux de marque (sur le prix)</option></select></label>${n('tvaPV','TVA (%)')}</div><div class="res" id="o1"></div></div>
+ <div class="card"><b>Seuil de rentabilité</b><div class="flex">${n('cf','Charges fixes annuelles (€)')}${n('tmcv','Taux de marge sur coûts variables (%)')}${n('caAn','CA annuel prévu (€)')}</div><div class="res" id="o2"></div></div>
+ <div class="card"><b>HT ↔ TTC</b><div class="flex">${n('mt','Montant (€)')}${n('tvaC','TVA (%)')}<label>Le montant est<select data-c="sens"><option value="ht" ${cv('sens')==='ht'?'selected':''}>hors taxes</option><option value="ttc" ${cv('sens')==='ttc'?'selected':''}>toutes taxes</option></select></label></div><div class="res" id="o3"></div></div>
+ <div class="card"><b>Taux horaire à facturer</b><div class="flex">${n('net','Revenu net voulu par mois (€)')}${n('chg','Frais pro par mois (€)')}${n('cot','Vos cotisations (% du CA)')}${n('h','Heures facturables par mois')}</div><div class="res" id="o4"></div><p class="note">Indiquez le taux de cotisations qui correspond à votre statut et à votre activité.</p></div>
+ <div class="card"><b>Pénalités de retard</b><div class="flex">${n('imp','Montant impayé TTC (€)')}${n('tp','Taux annuel des pénalités (%)')}${n('jr','Jours de retard')}</div><label class="chk"><input type="checkbox" data-c="pro" ${cv('pro')?'checked':''}> Client professionnel (indemnité de 40 €)</label><div class="res" id="o5"></div></div>
+ </div>`;calcOut()};
+function calcOut(){const g=k=>Number(cv(k))||0;
+ const cr=g('cr'),tx=g('tx'),pv=cv('mode')==='marge'?cr*(1+tx/100):(tx<100?cr/(1-tx/100):0);
+ $('#o1').innerHTML=tx>=100&&cv('mode')==='marque'?'<small>Un taux de marque doit être inférieur à 100 %.</small>':`${eur(pv)} HT<small>soit ${eur(pv*(1+g('tvaPV')/100))} TTC · marge ${eur(pv-cr)} · taux de marque ${pct(pv?(pv-cr)/pv*100:0)} · taux de marge ${pct(cr?(pv-cr)/cr*100:0)}</small>`;
+ const sr=g('tmcv')>0?g('cf')/(g('tmcv')/100):0,mois=g('caAn')>0?sr/g('caAn')*12:0;
+ $('#o2').innerHTML=g('tmcv')>0?`${eur(sr)}<small>chiffre d'affaires à atteindre pour couvrir vos charges${g('caAn')>0?(mois<=12?` · atteint après environ ${(Math.round(mois*10)/10).toLocaleString('fr-FR')} mois d'activité régulière · marge de sécurité ${eur(g('caAn')-sr)}`:' · non atteint avec ce CA prévu'):''}</small>`:'<small>Indiquez un taux de marge sur coûts variables.</small>';
+ const t=g('tvaC')/100,ht=cv('sens')==='ht'?g('mt'):g('mt')/(1+t);$('#o3').innerHTML=`${eur(ht)} HT · ${eur(ht*(1+t))} TTC<small>TVA : ${eur(ht*t)}</small>`;
+ const ca=g('cot')<100?(g('net')+g('chg'))/(1-g('cot')/100):0;$('#o4').innerHTML=g('h')>0&&ca?`${eur(ca/g('h'))} de l'heure<small>chiffre d'affaires nécessaire : ${eur(ca)} par mois</small>`:'<small>Complétez les champs.</small>';
+ const pen=g('imp')*g('tp')/100*g('jr')/365;$('#o5').innerHTML=`${eur(pen+(cv('pro')?40:0))}<small>pénalités ${eur(pen)}${cv('pro')?' + indemnité forfaitaire 40 €':''}</small>`}
+
+/* ===== assistant ===== */
+const PRESETS=[['E-mail professionnel','Rédige un e-mail professionnel pour : '],['Répondre à un client','Rédige une réponse polie et ferme à ce message de client : '],['Courrier officiel','Rédige un courrier officiel (format lettre) pour : '],['Expliquer une règle','Explique simplement, avec les étapes à suivre : '],['Résumer un document','Résume ce document en 5 points et liste les actions à faire : '],['Annonce de recrutement','Rédige une annonce de recrutement claire pour le poste suivant : '],['Conditions générales','Propose une trame de conditions générales de vente à faire relire par un juriste, pour cette activité : ']];
+VIEWS.ia=()=>{$('#view').innerHTML=`<div class="head"><h2>Assistant IA</h2></div><p class="note">Courriers, e-mails, réponses aux clients, annonces, procédures : décrivez ce qu'il vous faut.</p>
+ <div class="chips">${PRESETS.map((p,i)=>`<button class="btn sm" data-act="preset" data-id="${i}">${p[0]}</button>`).join('')}</div>
+ <label>Votre demande<textarea id="q" rows="6" placeholder="Ex. : rédige un e-mail pour décaler le rendez-vous de jeudi avec la société Martin à la semaine prochaine."></textarea></label>
+ <div class="row" style="margin-top:10px"><button class="btn pri" data-act="askIA">Rédiger</button><button class="btn" data-act="copyOut">Copier la réponse</button></div><div class="out" id="out" hidden></div>`};
+
+/* ===== réglages et clé d'accès ===== */
+VIEWS.set=()=>{const s=S.settings,f=(k,l,t,x)=>`<label>${l}<input data-s="${k}" type="${t||'text'}" value="${esc(s[k])}" ${x||''}></label>`;
+ const ls=LIC.mode==='actif'?`<span class="tag ok">Actif</span> ${LIC.until?'jusqu\'au '+frDate(LIC.until):'à vie'}${LIC.who?' · '+esc(LIC.who):''}`:LIC.mode==='essai'?`<span class="tag warn">Essai gratuit</span> jusqu'au ${frDate(LIC.until)}`:`<span class="tag red">Terminé</span> depuis le ${frDate(LIC.until)}`;
+ $('#view').innerHTML=`<div class="head"><h2>Réglages et clé d'accès</h2></div><div class="grid2">
+ <fieldset id="lic"><legend>Clé d'accès</legend><p>${ls}</p><p class="note">L'essai gratuit de ${ESSAI_JOURS} jours s'active tout seul au premier lancement, une fois par appareil. Ensuite, Adminia coûte ${PRIX} : après réception de votre paiement, vous recevez par e-mail une clé d'accès unique, valable à vie sur cet appareil, à coller ici.</p>
+  <p>Identifiant de cet appareil : <b id="devid">${esc(S.lic.device||'')}</b> <button class="btn sm" data-act="copyDev">Copier</button></p><p class="note">Au moment de payer, écrivez dans la note PayPal cet identifiant et votre e-mail : votre clé, créée pour cet appareil, vous est envoyée par e-mail.</p>
+  <label>Clé d'accès<input id="lickey" placeholder="ADM1…" autocomplete="off" value="${esc(S.lic.key||'')}"></label><div class="row" style="margin-top:10px"><button class="btn pri" data-act="activate">Activer</button>${payLink()}</div>
+  <p style="margin-top:16px"><button class="btn sm" data-act="editor">Espace éditeur</button> <span class="note">réservé à l'éditeur d'Adminia</span></p></fieldset>
+ <fieldset><legend>Votre entreprise</legend>${f('nom','Nom ou raison sociale','text','autocomplete="organization"')}<label>Adresse<textarea data-s="adresse" rows="2">${esc(s.adresse)}</textarea></label>${f('siret','SIRET','text','inputmode="numeric"')}${f('email','E-mail','email')}${f('tel','Téléphone','tel')}${f('iban','IBAN (affiché pour le virement)')}</fieldset>
+ <fieldset><legend>TVA et conditions</legend><label class="chk"><input type="checkbox" data-s="franchise" ${s.franchise?'checked':''}> Franchise en base de TVA (« TVA non applicable, art. 293 B du CGI »)</label>
+  ${s.franchise?'':f('tvaIntra','N° de TVA intracommunautaire')+`<label class="chk"><input type="checkbox" data-s="debits" ${s.debits?'checked':''}> Option pour le paiement de la TVA d'après les débits</label>`}
+  ${f('penalites','Taux des pénalités de retard')}${f('delai','Délai de paiement par défaut (jours)','number','inputmode="numeric"')}</fieldset>
+ <fieldset><legend>Intelligence artificielle</legend>${f('apiKey','Clé API Anthropic','password','autocomplete="off"')}<label>Modèle<select data-s="model">${[['claude-haiku-5-5','Rapide et économique'],['claude-sonnet-5-5','Plus précis']].map(([m,l])=>`<option value="${m}" ${s.model===m?'selected':''}>${l}</option>`).join('')}</select></label>
+  <p class="note">La clé reste dans ce navigateur. Les justificatifs et demandes envoyés à l'IA passent par le service d'Anthropic. Sans clé, tout le reste fonctionne.</p></fieldset>
+ <fieldset><legend>Sauvegarde</legend><p class="note">Les données sont enregistrées dans ce navigateur uniquement. Téléchargez une sauvegarde régulièrement.</p>
+  <div class="row"><button class="btn" data-act="export">Télécharger une sauvegarde</button><label class="btn" style="margin:0;color:var(--ink)">Restaurer<input type="file" id="imp" accept="application/json" style="display:none"></label></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-act="sample">Charger un exemple</button><button class="btn danger" data-act="reset">Tout effacer</button></div></fieldset>${appVue()}</div>`;
+ $('#imp').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const o=JSON.parse(await fl.text());if(!o.settings||!Array.isArray(o.docs))throw 0;if(await ask('Remplacer toutes les données actuelles par cette sauvegarde ?')){const lic=S.lic;S=Object.assign(blank(),o);S.settings=Object.assign(blankSettings(),o.settings);S.lic=lic;save();toast('Sauvegarde restaurée');render()}}catch(x){toast("Ce fichier n'est pas une sauvegarde Adminia")}}};
+
+/* ===== écouteurs de la vue ===== */
+$('#view').addEventListener('input',e=>{const el=e.target,k=el.dataset.s,c=el.dataset.c;
+ if(c){S.calc=S.calc||{};S.calc[c]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?el.value:Number(el.value);save();calcOut();return}
+ if(!k||el.tagName==='SELECT')return;S.settings[k]=el.type==='checkbox'?el.checked:k==='delai'?Number(el.value):el.value;save();if(el.type==='checkbox')render()});
+$('#view').addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.c&&el.tagName==='SELECT'){S.calc[el.dataset.c]=el.value;save();calcOut();return}
+ if(el.dataset.s==='model'){S.settings.model=el.value;save();return}
+ if(el.dataset.pal){const d=S.docs.find(x=>x.id===el.dataset.pal),R=relance(d,Number(el.value));$('#rs_'+d.id).value=R.s;$('#rb_'+d.id).value=R.b;return}
+ const k=el.dataset.p;if(k){const[id,f]=k.split('.'),p=S.pieces.find(x=>x.id===id);if(!p)return;p[f]=['ht','tva','ttc'].includes(f)?r2(el.value):el.value;if(p.etat==='erreur')p.etat='manuel';save();VIEWS.pcs()}});
+
+/* ===== exemple ===== */
+function sample(){const d0=today();if(!S.settings.nom)Object.assign(S.settings,{nom:'Atelier Durand Rénovation (exemple)',adresse:'12 rue des Tanneurs\n59000 Lille',siret:'123 456 789 00012',email:'contact@exemple.fr',franchise:true});
+ const cl=[['SCI Les Tilleuls','compta@tilleuls.exemple'],['Boulangerie Martin','contact@martin.exemple'],['Cabinet Lefèvre','accueil@lefevre.exemple']].map(([nom,email])=>({id:uid(),nom,adresse:'59000 Lille',email,tel:'',siren:'',pro:true,notes:''}));S.clients.push(...cl);
+ const mk=(c,des,qte,pu,ago,st)=>{const d=newDoc('F',c);d.lignes=[{des,qte,pu,tva:20}];d.date=addDays(d0,-ago);d.datePresta=d.date;d.echeance=addDays(d.date,30);d.vendeur=snapshot();d.num=nextNum('F',d.date);d.statut=st;if(st==='payee')d.payeLe=addDays(d.date,24);return d};
+ S.docs.push(mk(cl[0],"Peinture de la cage d'escalier",1,1850,62,'a_payer'),mk(cl[1],'Pose de faïence, 12 m²',12,45,48,'a_payer'),mk(cl[2],'Remplacement de porte intérieure',1,620,20,'payee'),mk(cl[2],'Réparation de serrure',1,180,3,'a_payer'));
+ const dv=newDoc('D');dv.client={nom:'M. et Mme Petit',adresse:'59100 Roubaix',email:'',siren:'',pro:false};dv.lignes=[{des:'Rénovation de salle de bains',qte:1,pu:4200,tva:20}];dv.num=nextNum('D',dv.date);dv.vendeur=snapshot();S.docs.push(dv);
+ S.catalogue.push({id:uid(),des:"Heure de main-d'œuvre",unite:'heure',pu:45,tva:20},{id:uid(),des:'Déplacement',unite:'forfait',pu:30,tva:20});
+ S.pieces.push({id:uid(),date:d0,fournisseur:'Point Matériaux',numero:'FA-2291',libelle:'Colle et joints',compte:'606',ht:84.5,tva:16.9,ttc:101.4,taux:20,etat:'manuel'});
+ S.charges.push({id:uid(),libelle:'Loyer du local',montant:650,frequence:'mensuel',prochaine:addDays(d0,5)},{id:uid(),libelle:'Assurance professionnelle',montant:420,frequence:'trimestriel',prochaine:addDays(d0,20)});
+ S.treso=S.treso||2400;S.taches.push({id:uid(),titre:'Sauvegarder les données Adminia',cat:'Administratif',rep:'mensuelle',echeance:addDays(d0,2),fait:false});
+ save();toast('Exemple chargé : ces données sont fictives');go('dash')}
+
+/* ===== actions ===== */
+const byId=id=>S.docs.find(x=>x.id===id);
+const ACT={
+ more:()=>sheet(`<div class="head"><h2>Toutes les sections</h2><button class="btn" data-act="close">Fermer</button></div><div class="morebox">${ALL.map(([k,l])=>`<button class="nb" style="--ic:${GC[k]}" data-tab="${k}">${svg(k)}<span>${l}</span></button>`).join('')}</div>`),
+ newF:()=>openEditor(newDoc('F')),newD:()=>openEditor(newDoc('D')),goSet:()=>go('set'),theme:()=>setTheme(getTheme()==='nuit'?'jour':'nuit'),themeSet:id=>setTheme(id),majCheck:()=>majCheck(true),majGo:async()=>{try{const r=!LOCAL&&navigator.serviceWorker?await navigator.serviceWorker.getRegistration():null;if(r)await r.update()}catch(e){}location.reload()},majLater:()=>{const b=$('#majb');if(b)b.remove()},install:async()=>{if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;render()},goLic:()=>{go('set');setTimeout(()=>{const k=$('#lickey');if(k){k.scrollIntoView({block:'center'});k.focus()}},50)},sample,close:closeSheet,
+ filt:id=>{filt=id;VIEWS.docs()},
+ addLine:()=>{EDIT.lignes.push({des:'',qte:1,pu:0,tva:20});drawLines()},
+ delLine:id=>{EDIT.lignes.splice(Number(id),1);if(!EDIT.lignes.length)EDIT.lignes.push({des:'',qte:1,pu:0,tva:20});drawLines()},
+ saveDoc:()=>{const d=EDIT;if(!d.client.nom){toast('Indiquez le nom du client');return}if(d.type==='D'){if(!d.num)d.num=nextNum('D',d.date);d.vendeur=snapshot()}const i=S.docs.findIndex(x=>x.id===d.id);if(i>=0)S.docs[i]=d;else S.docs.push(d);upsertClient(d.client);save();closeSheet();toast(d.type==='D'?'Devis enregistré':'Brouillon enregistré : touchez « Émettre » quand il est prêt');filt='tous';go('docs')},
+ edit:id=>openEditor(byId(id)),view:id=>showDoc(byId(id)),
+ dup:id=>{const o=byId(id),d=newDoc(o.type==='D'?'D':'F');d.client=JSON.parse(JSON.stringify(o.client));d.lignes=JSON.parse(JSON.stringify(o.lignes)).map(l=>Object.assign(l,{qte:Math.abs(l.qte)}));d.nature=o.nature;d.notes=o.notes;openEditor(d)},
+ printDoc:id=>{const h=docFile(byId(id));let w=null;if(!EMBED){try{w=window.open(URL.createObjectURL(new Blob([h],{type:'text/html'})),'_blank')}catch(e){}}if(!w)toast(EMBED?'Impression indisponible dans cet aperçu : ouvrez le fichier Adminia.html sur ordinateur.':'Autorisez les fenêtres pop-up, ou utilisez « Télécharger ».')},
+ dlDoc:id=>{const d=byId(id);download((d.num||'document')+'.html',docFile(d),'text/html')},
+ emit:async id=>{const d=byId(id),m=check(Object.assign({},d,{vendeur:snapshot()}));if(m.length){toast("À compléter avant d'émettre : "+m.join(', '));return}if(!await ask('Émettre la facture ? Elle recevra un numéro définitif et ne pourra plus être modifiée.'))return;d.vendeur=snapshot();d.num=nextNum('F',d.date);d.statut='a_payer';save();render();showDoc(d)},
+ paid:id=>{const d=byId(id);d.statut='payee';d.payeLe=today();save();toast('Facture '+d.num+' payée');render()},
+ avoir:async id=>{const f=byId(id);if(!await ask('Créer un avoir qui annule entièrement la facture '+f.num+' ?'))return;const a=JSON.parse(JSON.stringify(f));Object.assign(a,{id:uid(),type:'A',date:today(),ref:f.id,statut:'emis',relances:[],vendeur:snapshot()});a.lignes.forEach(l=>{l.qte=-Math.abs(l.qte)});a.num=nextNum('A',a.date);f.statut='annulee';S.docs.push(a);save();render();showDoc(a)},
+ accept:id=>{const dv=byId(id);dv.statut='accepte';save();const f=newDoc('F');f.client=JSON.parse(JSON.stringify(dv.client));f.lignes=JSON.parse(JSON.stringify(dv.lignes));f.nature=dv.nature;f.notes='Selon devis '+dv.num;render();openEditor(f)},
+ refuse:id=>{byId(id).statut='refuse';save();render()},
+ del:async id=>{const d=byId(id);if(d.type==='F'&&d.statut!=='brouillon')return;if(!await ask('Supprimer ce '+(d.type==='D'?'devis':'brouillon')+' ?'))return;S.docs=S.docs.filter(x=>x.id!==id);save();render()},
+ copyRel:id=>copy($('#rs_'+id).value+'\n\n'+$('#rb_'+id).value),
+ mailRel:id=>{const d=byId(id);try{location.href='mailto:'+encodeURIComponent(d.client.email)+'?subject='+encodeURIComponent($('#rs_'+id).value)+'&body='+encodeURIComponent($('#rb_'+id).value)}catch(e){}if(EMBED)toast("Si la messagerie ne s'ouvre pas, utilisez « Copier ».")},
+ logRel:id=>{const d=byId(id),p=Number(document.querySelector('[data-pal="'+id+'"]').value);(d.relances=d.relances||[]).push({date:today(),p});save();toast('Relance enregistrée');render()},
+ iaRel:async(id,b)=>{const box=$('#rb_'+id);b.disabled=true;b.textContent='Rédaction…';try{box.value=await ia([{type:'text',text:"Améliore ce message de relance d'impayé pour qu'il reste professionnel, clair et efficace, sans changer les montants, les dates ni les numéros. Renvoie uniquement le message.\n\n"+box.value}],SYS(),900)}catch(e){toast('IA indisponible : '+e.message)}b.disabled=false;b.textContent="Adapter avec l'IA"},
+ newCli:()=>cliForm(),editCli:id=>cliForm(S.clients.find(c=>c.id===id)),
+ saveCli:()=>{const box=$('#cf'),v=vals(box),id=box.dataset.id;if(!v.nom){toast('Indiquez le nom');return}if(id)Object.assign(S.clients.find(c=>c.id===id),v);else S.clients.push(Object.assign({id:uid()},v));save();closeSheet();go('cli')},
+ delCli:async id=>{if(!await ask('Supprimer ce client ?'))return;S.clients=S.clients.filter(c=>c.id!==id);save();VIEWS.cli()},
+ cliInvoice:id=>openEditor(newDoc('F',S.clients.find(c=>c.id===id))),
+ newItem:()=>itemForm(),editItem:id=>itemForm(S.catalogue.find(c=>c.id===id)),
+ saveItem:()=>{const box=$('#if'),v=vals(box),id=box.dataset.id;v.tva=Number(v.tva);if(!v.des){toast('Indiquez la désignation');return}if(id)Object.assign(S.catalogue.find(c=>c.id===id),v);else S.catalogue.push(Object.assign({id:uid()},v));save();closeSheet();go('cat')},
+ delItem:async id=>{if(!await ask('Supprimer cet article du catalogue ?'))return;S.catalogue=S.catalogue.filter(c=>c.id!==id);save();VIEWS.cat()},
+ delPiece:async id=>{if(!await ask('Supprimer ce justificatif ?'))return;S.pieces=S.pieces.filter(p=>p.id!==id);save();VIEWS.pcs()},
+ csv:()=>{const n=x=>String(r2(x)).replace('.',','),rows=[['Date','Fournisseur','N° pièce','Libellé','Compte','HT','TVA','TTC','Taux TVA']].concat(S.pieces.map(p=>[frDate(p.date),p.fournisseur,p.numero,p.libelle,p.compte,n(p.ht),n(p.tva),n(p.ttc),p.taux]));download('justificatifs-'+today()+'.csv','﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv')},
+ addCharge:()=>{const v=vals($('#chf'));if(!v.libelle||!v.montant||!v.prochaine){toast('Complétez le libellé, le montant et la date');return}S.charges.push(Object.assign({id:uid()},v));save();VIEWS.tre()},
+ delCharge:id=>{S.charges=S.charges.filter(c=>c.id!==id);save();VIEWS.tre()},
+ addTask:()=>{const v=vals($('#tf'));if(!v.titre||!v.echeance){toast('Indiquez la tâche et la date');return}S.taches.push(Object.assign({id:uid(),fait:false},v));save();VIEWS.tac()},
+ doneTask:id=>{doneTask(S.taches.find(t=>t.id===id));save();toast('Tâche terminée');render()},
+ delTask:id=>{S.taches=S.taches.filter(t=>t.id!==id);save();VIEWS.tac()},
+ seedTasks:()=>{const d0=today(),L=[["Relancer les factures en retard",'Commercial','hebdomadaire',addDays(d0,1)],['Sauvegarder les données Adminia','Administratif','mensuelle',addDays(d0,3)],["Envoyer les justificatifs du mois à l'expert-comptable",'Fiscal','mensuelle',addDays(d0,10)],['Vérifier les relevés bancaires','Banque','mensuelle',addDays(d0,5)],['Mettre à jour la trésorerie prévisionnelle','Banque','mensuelle',addDays(d0,7)]];
+  let n=0;for(const[titre,cat,rep,echeance]of L)if(!S.taches.some(t=>!t.fait&&t.titre===titre)){S.taches.push({id:uid(),titre,cat,rep,echeance,fait:false});n++}save();toast(n+' rappel'+(n>1?'s':'')+' ajouté'+(n>1?'s':''));VIEWS.tac()},
+ preset:id=>{const q=$('#q');q.value=PRESETS[id][1];q.focus()},
+ askIA:async(id,b)=>{const q=$('#q').value.trim(),o=$('#out');if(!q){toast('Écrivez votre demande');return}b.disabled=true;b.textContent='Rédaction…';o.hidden=false;o.textContent='…';try{o.textContent=await ia([{type:'text',text:q}],SYS(),1500)}catch(e){o.textContent='IA indisponible : '+e.message}b.disabled=false;b.textContent='Rédiger'},
+ copyOut:()=>{const o=$('#out');if(o&&!o.hidden)copy(o.textContent)},
+ copyDev:()=>copy(S.lic.device),
+ editor:()=>{const sk=getSK();if(!sk){sheet(`<div class="head"><h2>Espace éditeur</h2><button class="btn" data-act="close">Fermer</button></div><p class="note">Pour créer des clés d'accès, chargez votre clé secrète d'éditeur. Elle reste uniquement dans ce navigateur : elle n'est jamais incluse dans l'application, les sauvegardes ou les exports.</p>
+  <label>Clé secrète (texte du fichier)<textarea id="skin" rows="4" autocomplete="off"></textarea></label><label class="btn" style="margin-top:10px;color:var(--ink)">Choisir le fichier de clé secrète<input type="file" id="skfile" accept=".txt,text/plain" style="display:none"></label>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn pri" data-act="saveSK">Enregistrer la clé secrète</button></div>`);$('#skfile').onchange=async e=>{const f=e.target.files[0];if(f)$('#skin').value=(await f.text()).trim()};return}
+  sheet(`<div class="head"><h2>Créer une clé d'accès</h2><button class="btn" data-act="close">Fermer</button></div><div id="gk">
+  <label>Client ou entreprise<input data-x="n" autocomplete="off"></label><label>E-mail du client<input type="email" data-x="e"></label>
+  <div class="flex"><label class="w">Identifiant de l'appareil du client<input data-x="d" placeholder="ADM-XXXX-XXXX-XXXX (laisser vide : tout appareil)"></label><label>Fin d'accès (laisser vide : à vie)<input type="date" data-x="x" value=""></label></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-act="genKey">Créer la clé</button><button class="btn" data-act="copyGen">Copier</button><button class="btn danger" data-act="forgetSK">Oublier la clé secrète ici</button></div>
+  <label>Clé à envoyer au client<textarea id="genout" rows="4" readonly></textarea></label>`)},
+ saveSK:async()=>{const sk=$('#skin').value.trim().replace(/\s/g,'');try{const v=await verifyKey(await signKey(sk,{n:'test',x:'2099-12-31'}));if(!v)throw 0;localStorage.setItem(SK,sk);toast('Clé secrète enregistrée sur ce navigateur');ACT.editor()}catch(e){toast("Cette clé secrète ne correspond pas à l'application.")}},
+ genKey:async()=>{const v=vals($('#gk'));if(!v.n){toast('Indiquez au moins le client');return}const p={n:v.n,e:v.e,i:today()};if(v.x)p.x=v.x;if(v.d.trim())p.d=v.d.trim().toUpperCase();try{$('#genout').value=await signKey(getSK(),p);toast('Clé créée')}catch(e){toast('Création impossible : '+e.message)}},
+ copyGen:()=>{const t=$('#genout');if(t&&t.value)copy(t.value)},
+ forgetSK:async()=>{if(!await ask('Retirer la clé secrète de ce navigateur ?'))return;try{localStorage.removeItem(SK)}catch(e){}closeSheet();toast('Clé secrète retirée')},
+ activate:async()=>{const k=$('#lickey').value.trim(),v=await verifyKey(k);if(!v){toast("Clé d'accès invalide : vérifiez qu'elle est copiée en entier.");return}if(v.d&&v.d!==S.lic.device){toast("Cette clé a été créée pour un autre appareil ("+v.d+").");return}if(v.x&&v.x<today()){toast('Cette clé a expiré le '+frDate(v.x)+'.');return}S.lic.key=k;save();await checkLic();toast(v.x?'Accès activé jusqu\'au '+frDate(v.x):'Accès activé à vie sur cet appareil');render()},
+ export:()=>download('adminia-sauvegarde-'+today()+'.json',JSON.stringify(S,null,1),'application/json'),
+ reset:async()=>{if(!await ask('Effacer toutes les données de cet appareil ? Téléchargez une sauvegarde avant.'))return;const lic=S.lic;S=blank();S.lic=lic;save();render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,f=ACT[a];if(!f)return;if(!LIC.ok&&WRITE.has(a)){toast("Votre accès est terminé : saisissez une clé d'accès pour continuer.");ACT.goLic();return}f(b.dataset.id,b,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#dlg').innerHTML)return;if($('#layer').innerHTML)closeSheet()}});
+applyTheme(getTheme());document.documentElement.dataset.version=VERSION;
+checkLic().then(render,render).then(majInit);
+}
+</script>
+<script>
+/* Démarrage : applique une mise à jour signée par l'éditeur si elle est plus récente que ce fichier */
+(function(){
+ var BUILD=__BUILD__,PUB='__PUBKEY__',K='adminia_v1_maj',u=null;
+ function lancer(){var s=document.createElement('script');s.textContent=document.getElementById('app-js').textContent;document.body.appendChild(s)}
+ try{if(window.self===window.top&&!/^https?:$/.test(location.protocol)&&!/sans-maj/.test(location.hash))u=JSON.parse(localStorage.getItem(K)||'null')}catch(e){u=null}
+ if(!u||!(u.b>BUILD)||typeof u.html!=='string'||!u.sig||!window.crypto||!crypto.subtle||!window.TextEncoder){lancer();return}
+ try{if(localStorage.getItem(K+'_essai')===String(u.b)){localStorage.removeItem(K);localStorage.removeItem(K+'_essai');lancer();return}}catch(e){}
+ function b(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+ crypto.subtle.importKey('spki',b(PUB),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+ .then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b(u.sig),new TextEncoder().encode('ADMUPD1\n'+u.b+'\n'+u.html))})
+ .then(function(ok){if(!ok){try{localStorage.removeItem(K)}catch(e){}lancer();return}
+  function appliquer(){try{localStorage.setItem(K+'_essai',String(u.b))}catch(e){}document.open();document.write(u.html);document.close()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(appliquer,0)});else setTimeout(appliquer,0)},lancer);
+})();
+</script>
+</body>
+</html>
